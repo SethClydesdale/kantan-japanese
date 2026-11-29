@@ -1476,7 +1476,7 @@
             title : 'Set かんたんChat Name',
             content :
               '<div class="center">'+
-                '<p><img src="' + getPaths() + 'resources/images/kanny/kanny_guilty.webp" height="200" align="left">You have not set a username for かんたんChat yet. Kan-tan will use the name you\'ve set in chat from time to time to help you feel closer to her. We recommend setting one below before starting this exercise. You can also set it in the first chat exercise <a href="' + getPaths() + '/lessons/lesson-0/chat-1/' + Kantan.local + '"><b>here</b></a>, where Kan-tan will ask you your name.</p>'+
+                '<p><img src="' + getPaths() + 'resources/images/kanny/kanny_guilty.webp" style="max-height:200px;" align="left">You have not set a username for かんたんChat yet. Kan-tan will use the name you\'ve set in chat from time to time to help you feel closer to her. We recommend setting one below before starting this exercise. You can also set it in the first chat exercise <a href="' + getPaths() + '/lessons/lesson-0/chat-1/' + Kantan.local + '"><b>here</b></a>, where Kan-tan will ask you your name.</p>'+
                 '<div><b>Username:</b> <input type="text" oninput="KantanSettings.updateChatName(this);"></div>'+
                 '<p><small>※The username entered above will be automatically saved locally upon typing.<br>You can change it at any time via Settings &gt; Kantan Chat Settings.<br>Defaults to "Classmate" if left blank.</small></p>'+
                 '<div></div>'+
@@ -2128,7 +2128,7 @@
             setTimeout(function() {
               KantanModal.open({
                 title : '<span class="en">Backup Profile Data?</span><span class="ja">プロフィールデータを保存しますか？</span>',
-                content : '<span class="en">You\'ve recently completed 10 exercises. Would you like to backup your exercise score data?</span><span class="ja">練習が10回終わりました。練習の得点データを保存しますか？</span><br><br>'+
+                content : '<span class="en center">You\'ve recently completed 10 exercises. Would you like to backup your exercise score data?</span><span class="ja center">練習が10回終わりました。練習の得点データを保存しますか？</span><br><br>'+
                 '<div class="center">'+
                   '<a id="save-exercise-data" class="button green" download="Kantan Profile Data.json" href="data:text/plain;charset=utf-8,' + KantanSettings.saveExerciseData() + '"><i class="fa">&#xf019;</i><span class="en">Save Data</span><span class="ja">セーブする</span></a><br><br>'+
                   '<div title="' + (KN_Lang == 'ja' ? 'このポップアップを無効にします。\nデータを保存するリマインダーが再び有効にしたい場合は設定で有効にできます。' : 'Stops this popup from showing every 10 exercises.\nYou can re-enable the data backup reminder via the settings manager. ') + '">'+
@@ -6301,8 +6301,8 @@
         reading : 'Reading'
       }[list], reviews = '';
       
+      // parse due reviews into groups based on dates
       if (list == 'due') {
-        // parse due reviews into groups based on dates
         var dates = [], k;
 
         // sort dates
@@ -6318,8 +6318,8 @@
         }
       }
       
-      if (list == 'upcoming') {
-        // parse upcoming reviews into groups based on dates
+      // parse upcoming reviews into groups based on dates
+      else if (list == 'upcoming') {
         var dates = [], k;
 
         // sort dates
@@ -6327,7 +6327,7 @@
           dates.push(k);
         }
         dates.sort();
-
+        
         // parse dates and exercises
         for (var i = 0, j = dates.length, data; i < j; i++) {
           data = getReviewData(dates[i]);
@@ -6336,15 +6336,30 @@
         }
       }
       
-      reviews = 
-        list == 'due' ? '<div id="exercise-viewer">' + reviews + '</div>' :
-        list == 'upcoming' ? '<div id="exercise-viewer">' + reviews + '</div>' :
-        Kantan.parse.reviewLinks(
-          type == 'exlist' ? KantanExList[list] :
-          type == 'articles' ? KantanExList[list] :
-          type == 'review' ? KantanReviews.list[list] : {},
-          { noStreak : type == 'review' ? false : true, addClass : true }
-        );
+      // sort everything else by lesson
+      else if (type == 'exlist' || type == 'articles' || type == 'review') {
+        var list = type == 'review' ? KantanReviews.list[list] : KantanExList[list],
+            lessons = {}, keyList = [], k, key;
+        
+        for (k in list) {
+          key = k.split('/');
+          if (key && key[0]) {
+            key = key[0];
+            if (!lessons[key]) {
+              lessons[key] = {};
+              keyList.push(key);
+            }
+            lessons[key][k] = list[k];
+          }
+        }
+        
+        for (var i = 0, j = keyList.length; i < j; i++) {
+          reviews += '<h4 class="sub-lesson-title">Lesson ' + keyList[i] + '</h4>'+
+                     Kantan.parse.reviewLinks(lessons[keyList[i]], { noStreak : type == 'review' ? false : true, addClass : true });
+        }
+      }
+      
+      reviews = '<div id="exercise-viewer">' + reviews + '</div>';
       
       KantanModal.open({
         title : type == 'exlist' ? 'Exercises - ' + title :
@@ -6911,7 +6926,7 @@
                 title : '<span class="en">Downloading Anki Deck</span><span class="ja">ダウンロード中</span>',
                 content : '<div class="center" style="margin-bottom:10px;"><span class="kantan-dialogue">Kan-tan will have your Anki deck ready for you in just a moment! ' + Kantan.emote('xd') + '</span></div>'+
                 '<div class="center">'+
-                  '<img src="' + getPaths() + 'resources/images/kanny/kanny_paper.webp" height="300">'+
+                  '<img class="kanny-placeholder" src="' + getPaths() + 'resources/images/kanny/kanny_paper.webp" style="max-height:300px;">'+
                 '</div>',
 
                 zIndex : 'low',
@@ -7278,7 +7293,7 @@
             title : '<span class="en">Downloading Spreadsheet</span><span class="ja">ダウンロード中</span>',
             content : '<div class="center" style="margin-bottom:10px;"><span class="kantan-dialogue">Kan-tan will have your spreadsheet ready for you in just a moment! ' + Kantan.emote('xd') + '</span></div>'+
             '<div class="center">'+
-              '<img src="' + getPaths() + 'resources/images/kanny/kanny_paper.webp" height="300">'+
+              '<img class="kanny-placeholder" src="' + getPaths() + 'resources/images/kanny/kanny_paper.webp" style="max-height:300px;">'+
             '</div>',
             
             zIndex : 'low',

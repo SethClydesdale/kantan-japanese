@@ -58,7 +58,7 @@
       }
       document.getElementById('kanji-grid').innerHTML = kanji + '<div id="search-info" style="display:none;">'+
         '<p><b>Sorry! Kan-tan couldn\'t find that kanji. Try searching again using a different term.</b></p>'+
-        '<div class="center"><img src="' + getPaths() + 'resources/images/kanny/kanny_guilty.webp" height="300"></div>'+
+        '<div class="center"><img src="' + getPaths() + 'resources/images/kanny/kanny_guilty.webp" style="max-height:300px;"></div>'+
       '</div>';
       document.getElementById('quick-links').insertAdjacentHTML('beforeend', quickLinks + '</ol></td></tr></table>')
       

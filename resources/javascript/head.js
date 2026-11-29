@@ -257,9 +257,9 @@
 
     // calculate days until review
     days = Math.round((reviewDate.getTime() - today.getTime()) / (1000*60*60*24));
-
+    
     return {
-      date : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'November', 'December'][reviewDate.getMonth()] + ' ' + reviewDate.getDate() + ', ' + reviewDate.getFullYear(),
+      date : ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][reviewDate.getMonth()] + ' ' + reviewDate.getDate() + ', ' + reviewDate.getFullYear(),
       days : days
     };
   };

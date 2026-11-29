@@ -1433,6 +1433,7 @@ a#fork-me:hover, a#fork-me:focus {
   margin-bottom:5px;
   height:500px;
   overflow-y:auto;
+  overflow-x:hidden;
 }
 
 .gh-update {
@@ -1441,6 +1442,10 @@ a#fork-me:hover, a#fork-me:focus {
   border-radius:6px;
   margin-bottom:10px;
   padding:6px;
+}
+
+.gh-update-body {
+  word-wrap:break-word;
 }
 
 .gh-update-title {
@@ -1457,7 +1462,8 @@ a#fork-me:hover, a#fork-me:focus {
   background:#39C;
   border:2px solid #28B;
   border-radius:4px;
-  margin-right:3px;
+  margin:3px;
+  margin-left:0;
   padding:2px 3px;
 }
 
@@ -1487,6 +1493,25 @@ a#fork-me:hover, a#fork-me:focus {
 
   100% {
     left:-10px;
+  }
+}
+
+.kanny-placeholder {
+  position:relative;
+  animation:sway 1500ms infinite ease-in-out;
+}
+
+@keyframes sway {
+  0% {
+    transform:rotate(5deg) scale(1.05);
+  }
+
+  50% {
+    transform:rotate(-5deg) scale(1.00);
+  }
+
+  100% {
+    transform:rotate(5deg) scale(1.05);
   }
 }
 
@@ -7159,7 +7184,8 @@ textarea::-webkit-scrollbar-track {
   border-radius:10px;
 }
 
-.contributor-list::-webkit-scrollbar-track, #study-tool-ui::-webkit-scrollbar-track, .announcement::-webkit-scrollbar-track, .small-profile::-webkit-scrollbar-track, #kantan-modal-content::-webkit-scrollbar-track, .stroke-order-container::-webkit-scrollbar-track, #quick-jisho-results::-webkit-scrollbar-track, .CodeMirror-vscrollbar::-webkit-scrollbar-track, #kantan-chat-messages::-webkit-scrollbar-track {
+/* makes the background on the scrollbar transparent (for containers without a border) */
+.contributor-list::-webkit-scrollbar-track, #study-tool-ui::-webkit-scrollbar-track, .announcement::-webkit-scrollbar-track, .small-profile::-webkit-scrollbar-track, #kantan-modal-content::-webkit-scrollbar-track, .stroke-order-container::-webkit-scrollbar-track, #quick-jisho-results::-webkit-scrollbar-track, .CodeMirror-vscrollbar::-webkit-scrollbar-track, #kantan-chat-messages::-webkit-scrollbar-track, #github-updates::-webkit-scrollbar-track {
   background:transparent;
 }
 
