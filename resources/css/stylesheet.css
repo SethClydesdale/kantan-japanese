@@ -345,6 +345,11 @@ code {
   margin-right:6px;
 }
 
+.button .fa.github {
+  font-size:21px;
+  vertical-align:top;
+}
+
 .button.icon { padding:6px 8px; }
 .button.icon i { margin:0; }
 
@@ -1107,11 +1112,12 @@ a#fork-me:hover, a#fork-me:focus {
   color:#FFF;
   font-size:14px;
   font-weight:normal;
-  background:#28B;
-  border:1px solid #17A;;
-  border-radius:3px;
-  padding:1px;
-  margin-right:5px;
+  background:#393;
+  border:2px solid #282;
+  border-radius:4px;
+  display:inline-block;
+  margin-right:3px;
+  padding:2px 3px;
 }
 
 #announce-list {
@@ -1440,12 +1446,9 @@ a#fork-me:hover, a#fork-me:focus {
   background:#EEE;
   border:2px solid #CCC;
   border-radius:6px;
+  word-wrap:break-word;
   margin-bottom:10px;
   padding:6px;
-}
-
-.gh-update-body {
-  word-wrap:break-word;
 }
 
 .gh-update-title {
@@ -1459,11 +1462,11 @@ a#fork-me:hover, a#fork-me:focus {
 
 .gh-update-date {
   color:#FFF;
-  background:#39C;
-  border:2px solid #28B;
+  background:#393;
+  border:2px solid #282;
   border-radius:4px;
-  margin:3px;
-  margin-left:0;
+  display:inline-block;
+  margin-right:3px;
   padding:2px 3px;
 }
 

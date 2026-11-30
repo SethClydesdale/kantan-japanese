@@ -69,6 +69,7 @@ window.KantanExercises = [
   'lesson-0/vocab-6|Vocabulary Practice: Numbers 15-100',
   'lesson-0/numbers-practice-1|Practice: Reading Numbers 1',
   'lesson-0/numbers-practice-2|Practice: Reading Numbers 2',
+  'lesson-0/numbers-practice-3|Practice: Reading Numbers 3',
   '#Kanji',
   'lesson-0/kanji-list|Kanji List',
   'lesson-0/kanji-1|Kanji Practice: Meanings',

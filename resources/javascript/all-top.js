@@ -64,12 +64,12 @@
       // [NOT USED CURRENTLY; GSR remnant] edition: [OPTIONAL] restricts the announcement to a specific edition, possible values are: 3rd || 2nd, announcements are global by default
       msg : [
         {
-          date : '11/18/26',
+          date : 'Nov 18, 2026',
           content : 'Welcome to Kantan Japanese! The website is <a href="https://ko-fi.com/post/Kantan-Japanese-is-Now-Available-O2I52AX2TN" target="_blank">currently under development</a>, but we still hope that you find what\'s available useful to your Japanese studies! If you have any questions about your studies or our website, feel free to reach out to us on <a href="https://www.reddit.com/r/KantanJapanese/" target="_blank">reddit</a>!'
         },
 
         {
-          content : 'Want to stay up to date on the latest changes made to Kantan Japanese? You can follow updates via <a href="https://github.com/SethClydesdale/kantan-japanese/commits/main">GitHub</a>, <a href="https://x.com/KantanJapanese">Twitter</a>, or <a href="https://ko-fi.com/sethc95/posts">Ko-fi</a>. Feel free to also contact us on <a href="https://github.com/SethClydesdale/kantan-japanese/issues">GitHub\</a> if you have any questions or feedback.'
+          content : 'Want to stay up to date on the latest changes made to Kantan Japanese? You can follow updates via <a href="' + getPaths() + '#recent-updates">our homepage</a>, <a href="https://x.com/KantanJapanese">Twitter</a>, or <a href="https://ko-fi.com/sethc95/posts">Ko-fi</a>. Feel free to also <a href="' + getPaths() + 'contact/">contact us</a> if you have any questions or feedback.'
         },
 
         {

@@ -341,7 +341,8 @@
   
   initGithubUpdates({
     repo : 'SethClydesdale/kantan-japanese',
-    count : 10
+    count : 10,
+    checkEvery : 1
   });
   
 }(window, document));

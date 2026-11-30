@@ -5674,7 +5674,7 @@
       if (Kantan.pref.randomExercise == 'lesson' && /lesson-\d+/.test(window.location.href)) {
         var regex = new RegExp(window.location.href.replace(/.*?(lesson-\d+).*/, '$1/')),
             list = Kantan.exercises.filter(function(a) { return regex.test(a) });
-      } 
+      }
       
       // random exercise preference (random, previously completed lesson)
       else if (Kantan.pref.randomExercise == 'completed' && localStorage.KantanResults && JSON.parse(localStorage.KantanResults)) {
@@ -5699,6 +5699,12 @@
       else {
         var regex = /^>|^#/,
             list = Kantan.exercises.filter(function(a) { return !regex.test(a) });
+      }
+      
+      // clean up exercise list by removing non-exercises (articles, reference materials, etc.)
+      if (Kantan.pref.randomExercise != 'custom') {
+        var regex = /article\-|\-chart|\-list|^tools|^references|^games/;
+        list = list.filter(function(a) { return !regex.test(a) });
       }
       
       // the random exercise

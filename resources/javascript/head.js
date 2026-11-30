@@ -120,8 +120,10 @@
       document.body.appendChild(modal);
 
       // focus confirm/ok button
+      
       if (o.focus) {
-        document.querySelector(o.focus).focus();
+        var focus = document.querySelector(o.focus);
+        if (focus) focus.focus();
         
       } else if (!o.noFocus) {
         document.getElementById('kantan-modal-' + (o.callback ? 'ok' : 'close')).focus();
@@ -493,7 +495,7 @@
               '<span class="en">Ads:</span><span class="ja">広告：</span>'+
             '</span>'+
             '<button id="settings-ads" class="button' + (KN_Adverts == 'on' ? '' : ' opt-off') + '" onclick="KantanSettings.updateAdverts(this);">' + (KN_Adverts == 'on' ? 'ON' : 'OFF') + '</button>'+
-            '<div class="desc"><span class="en">Enable or disable Ads.<br>Ads help support our staff and cover development costs, but if they\'re annoying or distracting, you can turn them off with this option. We strictly adhere to a rule of only two ads per page: one banner at the top of the page and one at the very bottom of the page.</span><span class="ja">広告がトグルできます。<br>広告はこのウェブサイトの開発者を支えますが邪魔だったら無効にできます。</span></div>'+
+            '<div class="desc">Enable or disable Ads.<br>Ads help support our staff and cover development costs, but if they\'re annoying or distracting, you can turn them off with this option. If you do turn them off, please consider <a href="' + getPaths() + 'donate/">making a donatation</a> if you can, as any amount helps! If you can\'t, however, please don\'t worry about it!<br><small style="opacity:0.75">※We strictly adhere to a rule of only two ads per page: one banner at the top of the page and one at the very bottom of the page.</small></div>'+
           '</div>'+
          
           '<div id="settings-analytics-box" class="setting">'+
@@ -501,7 +503,7 @@
               '<span class="en">Analytics Tracking:</span><span class="ja">アクセス解析：</span>'+
             '</span>'+
             '<button id="settings-analytics" class="button' + (KN_Analytics == 'on' ? '' : ' opt-off') + '" onclick="KantanSettings.updateAnalytics(this);">' + (KN_Analytics == 'on' ? 'ON' : 'OFF') + '</button>'+
-            '<div class="desc">Enable or disable Analytics tracking.<br>Analytics data is used to analyize how the website is being used and to track website traffic. If you prefer to preserve your privacy, you may disable analytics tracking with this option.</div>'+
+            '<div class="desc">Enable or disable Analytics tracking.<br>Analytics data is used to analyize how the website is being used and to track website traffic. Basically, it tells us if anyone is actually even using our website! If you prefer to preserve your privacy, however, you may disable analytics tracking with this option.</div>'+
           '</div>'+
         '</div>'
         )+
@@ -1334,7 +1336,7 @@
           checked = KN_RandomList.indexOf(KantanExercises[i]) != -1;
           data = KantanExercises[i].split('|');
           
-          if (!/tools|references|^>|^#|-list$/i.test(data[0])) {
+          if (!/^tools|^references|^games|^>|^#|\-list|article\-|\-chart/i.test(data[0])) {
             item = '<div data-lesson="' + data[0].replace(/.*?lesson-(\d+).*/, 'L$1') + '" data-path="' + data[0] + '" data-name="' + data[1] + '">'+
                 '<input class="def-selector kantan_input_hidden" type="checkbox" onchange="KantanSettings.updateRandomList(this, \'' + KantanExercises[i] + '\');"' + (KN_RandomList.indexOf(KantanExercises[i]) != -1 ? ' checked' : '') + '>'+
                 '<span tabindex="0" class="kantan_pseudo_checkbox" onclick="this.previousSibling.click();" onkeypress="event.key == \'Enter\' && this.previousSibling.click();"></span>'+
