@@ -6912,9 +6912,8 @@ i#kantan-chat-help:hover {
   border-radius:6px;
   box-sizing:border-box;
   padding:5px;
-  width:200px;
-  height:200px;
-  max-width:100%;
+  max-width:200px;
+  max-height:200px;
   overflow:hidden;
 }
 

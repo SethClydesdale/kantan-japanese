@@ -322,7 +322,6 @@
       render(cached.data);
       return;
     }
-    console.log('getting...');
     
     fetch('https://api.github.com/repos/' + repo + '/commits?per_page=' + count, {
       headers: { Accept: 'application/vnd.github+json' }

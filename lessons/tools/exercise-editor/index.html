@@ -3208,7 +3208,7 @@
         }
 
         if (item.image) {
-          content += '<div class="message-row"' + linkAttrs + '><div class="message-image"><img src="../../../resources/images/exercises/' + escapeAttribute(item.image) + '"></div></div>';
+          content += '<div class="message-row"' + linkAttrs + '><div class="message-image"><img src="../../../' + (/resources/.test(item.image) ? item.image : 'resources/images/exercises/' + escapeAttribute(item.image) ) + '"></div></div>';
         }
 
         return content;

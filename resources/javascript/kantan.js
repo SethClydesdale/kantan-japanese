@@ -2608,7 +2608,7 @@
                 (data.message ?
                   Kantan.chat.cleanMsg(Kantan.chat.parseMsg(data.message)) :
                  data.image ?
-                  '<img src="' + getPaths() + 'resources/images/exercises/' + data.image + '">' : ''
+                  '<img src="' + getPaths() + ((/resources/.test(data.image) ? data.image : 'resources/images/exercises/' + data.image)) + '">' : ''
                 )+
               '</span>'+
                 

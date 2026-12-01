@@ -61,7 +61,7 @@ window.KantanExercises = [
   'lesson-0/vocab-4|Vocabulary Practice: Everyday Expressions 2',
   'lesson-0/greetings-practice-1|Practice: Greetings and Everyday Expressions 1',
   'lesson-0/greetings-practice-2|Practice: Greetings and Everyday Expressions 2',
-  'lesson-0/chat-3|Let\'s Chat with Kan-tan: Greetings',
+  'lesson-0/chat-3|Let\'s Chat with Kan-tan: Greetings and Everyday Expressions',
   '#Numbers',
   'lesson-0/article-15|Japanese Numbers and Counting',
   'lesson-0/vocab-list-2|Vocabulary List: Numbers 0-100',

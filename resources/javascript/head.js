@@ -15,7 +15,7 @@
   window.KantanPlatform = /android/i.test(navigator.userAgent) ? 'android' : 'web';
   
   // detects if using the mobile version
-  window.KantanMobile = /android/i.test(navigator.userAgent) && window.cordova ? true : false;
+  window.KantanMobile = /android/i.test(navigator.userAgent) && window._cordovaNative ? true : false;
   
   
   // apply class to body for OS based fixes
@@ -495,7 +495,7 @@
               '<span class="en">Ads:</span><span class="ja">広告：</span>'+
             '</span>'+
             '<button id="settings-ads" class="button' + (KN_Adverts == 'on' ? '' : ' opt-off') + '" onclick="KantanSettings.updateAdverts(this);">' + (KN_Adverts == 'on' ? 'ON' : 'OFF') + '</button>'+
-            '<div class="desc">Enable or disable Ads.<br>Ads help support our staff and cover development costs, but if they\'re annoying or distracting, you can turn them off with this option. If you do turn them off, please consider <a href="' + getPaths() + 'donate/">making a donatation</a> if you can, as any amount helps! If you can\'t, however, please don\'t worry about it!<br><small style="opacity:0.75">※We strictly adhere to a rule of only two ads per page: one banner at the top of the page and one at the very bottom of the page.</small></div>'+
+            '<div class="desc">Enable or disable Ads.<br>Ads help support our staff and cover development costs, but if they\'re annoying or distracting, you can turn them off with this option. If you do turn them off, please consider <a href="' + getPaths() + 'donate/" target="_blank">making a donation</a> if you can, as any amount helps! If you can\'t, however, please don\'t worry about it!<br><small style="opacity:0.75">※We strictly adhere to a rule of only two ads per page: one banner at the top of the page and one at the very bottom of the page.</small></div>'+
           '</div>'+
          
           '<div id="settings-analytics-box" class="setting">'+
