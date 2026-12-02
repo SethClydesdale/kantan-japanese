@@ -149,7 +149,8 @@
         
         {
           delay : 3000,
-          message : 'I\'ll start...ゼロ！'
+          message : 'I\'ll start...ゼロ！',
+          translation : 'I\'ll start...0!'
         },
         
         {
@@ -171,6 +172,10 @@
             ],
             '〇いち'
           ],
+          translation : [
+            '8',
+            '1'
+          ],
           problem : true
         },
         
@@ -180,15 +185,198 @@
         
         {
           message : 'に！',
+          translation : '2!',
           newList : true
         },
         
         {
           reply : [
             '〇さん',
-            'よん'
+            [
+              'よん',
+              [
+                {
+                  message : 'Nope! よん is 4 which is what I\'m supposed to say next-- not you!'
+                },
+                {
+                  delay : 2000,
+                  message : 'After に (2) comes さん (3)!'
+                },
+                {
+                  delay : 2000,
+                  message : 'I can see how you mixed them up though, since they both have ん in them.'
+                }
+              ]
+            ]
+          ],
+          translation : [
+            '3',
+            '4'
           ],
           problem : true
+        },
+        
+        {
+          delay : 500
+        },
+        
+        {
+          message : 'よん！',
+          translation : '4!',
+          newList : true
+        },
+        
+        {
+          reply : [
+            [
+              'こ',
+              [
+                {
+                  message : 'Close!! :XD:'
+                },
+                {
+                  message : 'You forgot to include the dakuten on こ (ko; child) to make it ご (go; 5)!'
+                }
+              ]
+            ],
+            '〇ご'
+          ],
+          translation : [
+            'child',
+            '5'
+          ],
+          problem : true
+        },
+        
+        {
+          delay : 500
+        },
+        
+        {
+          message : 'ろく！',
+          translation : '6!',
+          newList : true
+        },
+        
+        {
+          reply : [
+            '〇なな',
+            '〇しち',
+            [
+              'し',
+              [
+                {
+                  message : 'Sorry, but し is one of 4\'s readings!'
+                },
+                {
+                  delay : 2000,
+                  message : 'Since we\'re at 7 now, you would want to say なな or しち!'
+                },
+                {
+                  delay : 3000,
+                  message : 'Speaking of し (4), it\'s actually a pronunciation we sometimes avoid for 4 because it sounds like <ruby>死<rt>し</rt></ruby> (death).',
+                  newList : true
+                },
+                {
+                  delay : 3000,
+                  message : 'This is why 4 is considered an unlucky number in Japan despite looking so cute :sad:'
+                }
+              ]
+            ]
+          ],
+          translation : [
+            '7',
+            '7',
+            '4'
+          ],
+          problem : true
+        },
+        
+        {
+          delay : 500
+        },
+        
+        {
+          message : 'はち！',
+          translation : '8!',
+          newList : true
+        },
+        
+        {
+          reply : [
+            [
+              'じゅう',
+              [
+                {
+                  message : 'We\'re not at じゅう (10) yet, silly! :XD:'
+                },
+                {
+                  message : 'After はち (8) comes きゅう/く (9)!'
+                },
+                {
+                  delay : 3000,
+                  message : 'But it can be easy to mix じゅう and きゅう up since they both have a long う sound.'
+                }
+              ]
+            ],
+            [
+              '〇く',
+              [
+                {
+                  message : 'Correct! :^^:'
+                },
+                {
+                  message : 'Fun fact about the く reading for 9...'
+                },
+                {
+                  delay : 2000,
+                  message : 'It sounds a lot like <ruby>苦<rt>く</rt></ruby> (pain/suffering) which is one of the reasons 9 is considered an unlucky number.'
+                }
+              ]
+            ],
+            '〇きゅう'
+          ],
+          translation : [
+            '10',
+            '9',
+            '9'
+          ],
+          problem : true
+        },
+        
+        {
+          delay : 500
+        },
+        
+        {
+          message : 'じゅう！',
+          translation : '10!',
+          newList : true
+        },
+        
+        {
+          delay : 500
+        },
+        
+        {
+          message : 'That was a fun warm-up, wasn\'t it?',
+          newList : true
+        },
+        
+        {
+          reply : [
+            'Yeah!'
+          ]
+        },
+        
+        {
+          reply : [
+            'What now?'
+          ]
+        },
+        
+        {
+          message : 'TODO: Test students on reading numbers in Japanese and by converting arabic numerals to Japanese'
         }
       ]
     });</script>
