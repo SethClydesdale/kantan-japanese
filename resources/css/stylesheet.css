@@ -907,6 +907,7 @@ a#fork-me:hover, a#fork-me:focus {
   line-height:0;
   white-space:nowrap;
   overflow-x:auto;
+  position:relative;
 }
 
 #navbar-inner {

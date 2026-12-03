@@ -371,12 +371,167 @@
         
         {
           reply : [
-            'What now?'
+            'So what now?'
           ]
         },
         
         {
-          message : 'TODO: Test students on reading numbers in Japanese and by converting arabic numerals to Japanese'
+          message : 'Now I\'m gonna test you with some bigger numbers! :azoos:'
+        },
+        
+        {
+          delay : 2000,
+          message : 'I\'ll write the numbers out in Japanese, and you\'ll have to figure out what number it is!'
+        },
+        
+        {
+          delay : 3000,
+          message : 'Ready? :clueless:'
+        },
+        
+        {
+          reply : [
+            'Ready!'
+          ]
+        },
+        
+        {
+          message : 'ろくじゅうなな！'
+        },
+        
+        {
+          reply : [
+            [
+              '6107',
+              [
+                {
+                  message : 'Nope! It\'s 67!'
+                },
+                {
+                  message : 'I see what you did wrong there though!'
+                },
+                {
+                  delay : 2000,
+                  message : 'When a number comes before じゅう (10) it gets added to the tens digit.'
+                },
+                {
+                  delay : 3000,
+                  message : 'So when you combine に(2) + じゅう (10) it becomes にじゅう (20), and さん (3) + じゅう (10) becomes さんじゅう (30), and so on!'
+                },
+                {
+                  delay : 5000,
+                  message : 'And numbers that come after じゅう get added to the singles digit!'
+                },
+                {
+                  delay : 3000,
+                  message : 'So when you combine じゅう (10) + ご (5) you get じゅうご (15), and ろく (6) + じゅう (10) + なな (7) gives you ろくじゅうなな (67)!'
+                },
+                {
+                  reply : [
+                    'Woah, that\'s a lot to take in. Let me write it down...'
+                  ]
+                },
+                {
+                  message : 'No worries, take your time! :^^:'
+                },
+                {
+                  delay : 1000
+                }
+              ]
+            ],
+            '〇67'
+          ],
+          problem : true
+        },
+        
+        {
+          delay : 500
+        },
+        
+        {
+          message : '67 reminded me that I see a lot of kids talking about 6 and 7 nowadays',
+          newList : true
+        },
+        
+        {
+          delay : 2000,
+          message : 'I don\'t really get what it means, but it\'s kind of funny since it makes adults groan lol'
+        },
+        
+        {
+          delay : 2000,
+          message : 'ろくなな！ろくななぁ！！ :XD:',
+          translation : 'Six seven! Six sevennn!! :XD:'
+        },
+        
+        {
+          reply : [
+            [
+              'Please...Please stop...',
+              {
+                message : 'Aww...you\'re no fun! :pout:'
+              }
+            ],
+            [
+              'ろくなな！！！',
+              [
+                {
+                  message : 'ろくななあぁ！！！',
+                  translation : 'SIX SEVENNNNN!!!'
+                },
+                {
+                  delay : 2000,
+                  message : 'Ahem...'
+                },
+                {
+                  delay : 2000,
+                  message : '...we should probably get back to studying :guilty:'
+                }
+              ]
+            ]
+          ],
+          translation : [
+            '',
+            'SIX SEVEN!!!'
+          ]
+        },
+        
+        {
+          delay : 500
+        },
+        
+        {
+          message : 'Okay, next number is...my age!',
+          newList : true
+        },
+        
+        {
+          delay : 2000,
+          message : 'ひゃくさんじゅうに！'
+        },
+        
+        {
+          reply : [
+            [
+              '13',
+              {
+                message : 'Do you really think I\'m THAT young? :clueless:'
+              }
+            ],
+            [
+              '32',
+              {
+                message : 'I\'m not THAT old! :XD:'
+              }
+            ],
+            [
+              '〇132',
+              {
+                message : 'Wow, you got it!'
+              }
+            ]
+          ],
+          problem : true
         }
       ]
     });</script>

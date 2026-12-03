@@ -34,6 +34,13 @@
         '<span><a href="https://www.reddit.com/r/KantanJapanese/" target="_blank" class="social-reddit" title="Discuss Japanese with us on Reddit"></a></span>'+
       '</div>'
     );
+    
+    // set horizontal scroll position for the navbar to focus the active element
+    // mainly for mobile as all nav items should be visible on desktop
+    var nav = document.getElementById('navbar'),
+        active = document.querySelector('.active-page');
+
+    nav.scrollLeft = active.offsetLeft - ((nav.clientWidth - active.offsetWidth) / 2);
   }
   
   // # ANNOUNCEMENTS #
