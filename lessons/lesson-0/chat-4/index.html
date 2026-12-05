@@ -616,8 +616,13 @@
         },
         
         {
+          delay : 500
+        },
+        
+        {
           delay : 2000,
-          message : '132 is actually something called a <ruby>ごろあわせ<rt>goroawase</rt></ruby> in Japanese, which is basically just wordplay with numbers!'
+          message : '132 is actually something called a <ruby>ごろあわせ<rt>goroawase</rt></ruby> in Japanese, which is basically just wordplay with numbers!',
+          newList : true
         },
         
         {
@@ -627,7 +632,7 @@
         
         {
           delay : 4000,
-          message : 'For this one, it\'s read 1 (hi; from <ruby>ひとつ<rt><ruby>hitotsu<rt>one</rt></ruby></rt></ruby>) 3 (mi; from <ruby>みっつ<rt><ruby>mittsu<rt>three</rt></ruby></rt></ruby>) 2 (tsu; from <ruby>ツー<rt><ruby>tsuu<rt>two</rt></ruby></rt></ruby>)'
+          message : 'For this one, it\'s read...<br>1 (hi; from <ruby>ひとつ<rt><ruby>hitotsu<rt>one</rt></ruby></rt></ruby>)<br>3 (mi; from <ruby>みっつ<rt><ruby>mittsu<rt>three</rt></ruby></rt></ruby>)<br>2 (tsu; from <ruby>ツー<rt><ruby>tsuu<rt>two</rt></ruby></rt></ruby>)'
         },
         
         {
@@ -646,12 +651,13 @@
         },
         
         {
-          message : 'I love to tease people with it, because they\'re always shocked :XD:'
+          message : 'I love to tease people with it, because they\'re always shocked when they think I\'m a hundred years old :XD:'
         },
         
         {
           delay : 2000,
-          message : 'There\'s other fun ごろあわせ, too!'
+          message : 'There\'s other fun ごろあわせ, too!',
+          newList : true
         },
         
         {
@@ -675,13 +681,189 @@
         },
         
         {
-          message : 'Next number is...じゅうきゅう！'
+          message : 'The next number is...じゅうきゅう！'
         },
         
         {
           reply : [
-            '〇19',
-            '91'
+            [
+              '〇19',
+              {
+                message : 'That\'s correct!'
+              }
+            ],
+            [
+              '90',
+              [
+                {
+                  message : 'Almost! It\'s 19!'
+                },
+                {
+                  message : 'You got the order of the numbers mixed up'
+                },
+                {
+                  message : 'If it was 90, it would be きゅうじゅう!'
+                }
+              ]
+            ]
+          ],
+          problem : true
+        },
+        
+        {
+          delay : 500
+        },
+        
+        {
+          message : 'Keep it a <ruby>ひみつ<rt>secret</rt></ruby>, but <ruby>じゅうきゅう<rt>19</rt></ruby> is my actual age!',
+          newList : true
+        },
+        
+        {
+          message : 'People always think I\'m younger, so that\'s why I like messing with them by saying I\'m WAY older :XD:'
+        },
+        
+        {
+          reply : [
+            [
+              'Your ひみつ is safe with me!',
+              [
+                {
+                  message : 'Yay!'
+                },
+                {
+                  message : 'You\'re the best :XD:'
+                }
+              ]
+            ],
+            [
+              'Well, you certainly don\'t act your age...',
+              {
+                message : 'You sound just like my mother! :pout:'
+              }
+            ]
+          ]
+        },
+        
+        {
+          delay : 500
+        },
+        
+        {
+          message : 'Okay, let\'s change things up!',
+          newList : true
+        },
+        
+        {
+          message : 'For the last three I\'ll give you regular numbers and you\'ll have translate them into Japanese!'
+        },
+        
+        {
+          message : 'I\'ll make them super tricky too  :azoos:'
+        },
+        
+        {
+          reply : [
+            'Please have mercy, Kanny.'
+          ]
+        },
+        
+        {
+          message : 'I\'ll be gentle :^^:'
+        },
+        
+        {
+          message : 'First up is... 300!'
+        },
+        
+        {
+          reply : [
+            [
+              'さんひゃく',
+              [
+                {
+                  message : 'Sadly that\'s wrong :sad:'
+                },
+                {
+                  message : 'This is a tricky one, because when <ruby>さん<rt>san</rt></ruby> comes before <ruby>ひゃく<rt>hyaku</rt></ruby> it changes the first sound from an "h" to a "b" making it <ruby>さんびゃく<rt>san byaku</rt></ruby>!'
+                }
+              ]
+            ],
+            [
+              '〇さんびゃく',
+              [
+                {
+                  message : 'Wow! You actually got it!'
+                },
+                {
+                  message : 'This one usually trips up a lot of new learners, since <ruby>ひゃく<rt>hyaku</rt></ruby> changes to <ruby>びゃく<rt>byaku</rt></ruby> when <ruby>さん<rt>san</rt></ruby> comes before it.'
+                }
+              ]
+            ]
+          ],
+          problem : true
+        },
+        
+        {
+          delay : 1000
+        },
+        
+        {
+          delay : 2000,
+          message : 'Okay, the next number is... 600!',
+          newList : true
+        },
+        
+        {
+          reply : [
+            [
+              'ろくひゃく',
+              [
+                {
+                  message : 'I told you these would be tricky!'
+                },
+                {
+                  message : 'When <ruby>ろく<rt>roku</rt></ruby> comes before <ruby>ひゃく<rt>hyaku</rt></ruby> the く gets dropped and replaced by a small っ, and then the "h" sound on hyaku changes to a "p" making it <ruby>ろっぴゃく<rt>roppyaku</rt></ruby>!'
+                }
+              ]
+            ],
+            [
+              '〇ろっぴゃく',
+              [
+                {
+                  message : 'That\'s it!'
+                },
+                {
+                  message : 'This is another tricky one, since not only does the "h" sound change to a "p", but it also drops くand replaces it with a small っ which doubles the "p" sound!'
+                }
+              ]
+            ],
+            [
+              'ろくぴゃく',
+              [
+                {
+                  message : 'So close!'
+                },
+                {
+                  message : 'You got <ruby>ひゃく<rt>hyaku</rt></ruby> turning into <ruby>ぴゃく<rt>pyaku</rt></ruby> when <ruby>ろく<rt>roku</rt></ruby> comes before it, but you forgot to replace く by a small っ to make it <ruby>ろっぴゃく<rt>roppyaku</rt></ruby> which doubles the "p" sound!'
+                }
+              ]
+            ]
+          ],
+          problem : true
+        },
+        
+        {
+          delay : 1000
+        },
+        
+        {
+          message : 'Now for the last number... 800!'
+        },
+        
+        {
+          reply : [
+            'TODO'
           ],
           problem : true
         }

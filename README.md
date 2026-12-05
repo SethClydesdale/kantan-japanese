@@ -67,7 +67,7 @@ The following shortcuts can only be used in multiple choice exercises to quickly
 
 
 ### Suggestions, Feedback, Bug Reports
-If you have any suggestions, feedback, questions, or bugs to report, feel free to [open a new issue](https://github.com/SethClydesdale/kantan-japanese/issues) in this repository. For alternative contact methods and detailed reporting information, please see the [report page](https://sethclydesdale.github.io/kantan-japanese/contact/) for Kantan Japanese.
+If you have any suggestions, feedback, questions, or bugs to report, feel free to [open a new issue](https://github.com/SethClydesdale/kantan-japanese/issues) in this repository. For alternative contact methods and detailed reporting information, please see the [contact page](https://sethclydesdale.github.io/kantan-japanese/contact/) for Kantan Japanese.
 
 
 ### Special Thanks
