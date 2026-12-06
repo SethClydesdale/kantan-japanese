@@ -332,16 +332,23 @@
         localStorage.setItem(key, JSON.stringify({ time: Date.now(), data: data }));
         render(data);
       })
+      // fallback for if the updates cannot be pulled from GitHub
       .catch(function (err) {
         console.warn('GitHub updates failed:', err);
         if (cached) render(cached.data);
+        else {
+          container.innerHTML = '<li class="center">'+
+            '<img src="' + getPaths() + 'resources/images/kanny/kanny_guilty.webp" style="max-height:300px;"><br>'+
+            '<div class="dialogue" style="max-width:500px;">Kan-tan is sorry, but she couldn\'t get the updates from GitHub for some reason... <img class="emote" src="resources/images/kanny/emotes/sad.webp"></div>'+
+          '</li>';
+        }
       });
   };
   
   initGithubUpdates({
     repo : 'SethClydesdale/kantan-japanese',
     count : 10,
-    checkEvery : 1
+    checkEvery : 6
   });
   
 }(window, document));

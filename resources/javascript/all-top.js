@@ -40,7 +40,7 @@
     var nav = document.getElementById('navbar'),
         active = document.querySelector('.active-page');
 
-    nav.scrollLeft = active.offsetLeft - ((nav.clientWidth - active.offsetWidth) / 2);
+    if (nav && active) nav.scrollLeft = active.offsetLeft - ((nav.clientWidth - active.offsetWidth) / 2);
   }
   
   // # ANNOUNCEMENTS #

@@ -845,7 +845,7 @@
                   message : 'So close!'
                 },
                 {
-                  message : 'You got <ruby>ひゃく<rt>hyaku</rt></ruby> turning into <ruby>ぴゃく<rt>pyaku</rt></ruby> when <ruby>ろく<rt>roku</rt></ruby> comes before it, but you forgot to replace く by a small っ to make it <ruby>ろっぴゃく<rt>roppyaku</rt></ruby> which doubles the "p" sound!'
+                  message : 'You got <ruby>ひゃく<rt>hyaku</rt></ruby> turning into <ruby>ぴゃく<rt>pyaku</rt></ruby> when <ruby>ろく<rt>roku</rt></ruby> comes before it right, but you forgot to replace く by a small っ to make it <ruby>ろっぴゃく<rt>roppyaku</rt></ruby> which doubles the "p" sound!'
                 }
               ]
             ]
@@ -863,9 +863,69 @@
         
         {
           reply : [
-            'TODO'
+            [
+              'はちぴゃく',
+              [
+                {
+                  message : 'Aww, you almost had it :sad:'
+                },
+                {
+                  message : 'You got <ruby>ひゃく<rt>hyaku</rt></ruby> turning into <ruby>ぴゃく<rt>pyaku</rt></ruby> when <ruby>はち<rt>hachi</rt></ruby> comes before it correct, but you forgot to replace ち by a small っ to make it <ruby>はっぴゃく<rt>happyaku</rt></ruby>!'
+                },
+                {
+                  delay : 3000,
+                  message : '<ruby>ろっぴゃく<rt>roppyaku</rt></ruby> and <ruby>はっぴゃく<rt>happyaku</rt></ruby> follow the same rules, so just remember to change the beginning kana!'
+                },
+                {
+                  delay : 3000,
+                  message : '<ruby>ろ<rt>ro</rt></ruby> for 600 and <ruby>は<rt>ha</rt></ruby> for 800 to make it simple. Then you just attach <ruby>っぴゃく<rt>ppyaku</rt></ruby> to them!'
+                }
+              ]
+            ],
+            [
+              '〇はっぴゃく',
+              [
+                {
+                  message : 'You got it!! :XD:'
+                },
+                {
+                  message : 'This one is a lot like <ruby>ろっぴゃく<rt>600</rt></ruby> where <ruby>ひゃく<rt>hyaku</rt></ruby> changes to <ruby>ぴゃく<rt>pyaku</rt></ruby> when <ruby>はち<rt>hachi</rt></ruby> comes before it'
+                },
+                {
+                  delay : 3000,
+                  message : 'Not to mention the ち is dropped on はち and replaced with a small っ, doubling the "p" sound again!'
+                },
+                {
+                  delay : 3000,
+                  message : 'It\'s practically <ruby>ろっぴゃく<rt>roppyaku</rt></ruby>\'s sibling!!'
+                }
+              ]
+            ],
+            [
+              'はちひゃく',
+              [
+                {
+                  message : 'Close, but that\'s not it!'
+                },
+                {
+                  message : 'When <ruby>はち<rt>hachi</rt></ruby> comes before <ruby>ひゃく<rt>hyaku</rt></ruby> the ち gets dropped and replaced by a small っ, and then the "h" sound on hyaku changes to a "p" making it <ruby>はっぴゃく<rt>happyaku</rt></ruby>!'
+                },
+                {
+                  delay : 3000,
+                  message : 'It\'s the exact same rule as with <ruby>ろっぴゃく<rt>roppyaku</rt></ruby>!'
+                }
+              ]
+            ]
           ],
           problem : true
+        },
+        
+        {
+          delay : 1000
+        },
+        
+        {
+          message : 'TODO: Trick students into thinking this was the last question, then hit them with one more trick question'
         }
       ]
     });</script>

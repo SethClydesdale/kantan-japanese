@@ -731,6 +731,21 @@
         vertical-align:-2px;
         margin-right:4px;
       }
+      
+    #chat-graded-replies {
+      font-size:14px;
+      font-weight:normal;
+      color:#FFF;
+      border:2px solid;
+      background-color:#E82;
+      border-color:#D71;
+      border-radius:5px;
+      display:inline-block;
+      padding:2px 4px;
+      position:absolute;
+      right:5px;
+      top:5px;
+    }
     </style>
     <script src="../../../resources/javascript/head.js"></script>
     <script src="../../../resources/javascript/lib/codemirror/codemirror.js"></script>
@@ -1329,6 +1344,19 @@
       
       function pseudoCheckboxHTML() {
         return '<span tabindex="0" class="kantan_pseudo_checkbox" onclick="if (this.parentNode.tagName != \'LABEL\') this.previousSibling.click();" onkeypress="event.key == \'Enter\' && this.previousSibling.click();"></span>';
+      }
+      
+      function countGradedReplies(items) {
+        return (items || []).reduce(function(total, item) {
+          if (!item || typeof item !== 'object') return total;
+          var count = item.problem ? 1 : 0;
+          (Array.isArray(item.reply) ? item.reply : []).forEach(function(reply) {
+            if (Array.isArray(reply) && reply[1]) {
+              count += countGradedReplies(Array.isArray(reply[1]) ? reply[1] : [reply[1]]);
+            }
+          });
+          return total + count;
+        }, 0);
       }
       
       var chatTranslationFieldIdCounter = 0;
@@ -3367,8 +3395,9 @@
             el.chatPreview.innerHTML =
               '<div id="kantan-chat-container">' +
                 '<div id="kantan-chat" class="fullscreen">' +
-                  '<div id="kantan-chat-title">' +
+                  '<div id="kantan-chat-title" style="padding-left:10px;">' +
                     '<i class="fa">&#xf086;</i>かんたんChat ' +
+                    '<span id="chat-graded-replies">Graded Replies: ' + countGradedReplies(chatData) + '</span>' +
                   '</div>' +
                   '<div id="kantan-chat-messages">' +
                     buildChatPreviewMessages(chatData) +
