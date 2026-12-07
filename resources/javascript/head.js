@@ -2086,6 +2086,12 @@
   };
   
   
+  // escapes HTML special characters so user input can be safely inserted as text
+  window.escapeHTML = function (str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  };
+  
+  
   // copies text to the user's clipboard
   window.CopyText = function (text, caller, callback) {
     if (text) {

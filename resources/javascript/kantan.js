@@ -1714,7 +1714,7 @@
       document.getElementById('exercise').className += ' content-loaded ' + (o.type == 'stroke' ? 'stroke-quiz multi' : o.type == 'vocab_fill' ? 'vocab_fill-quiz multi' : o.type) + '-quiz';
       
       // set quiz class name
-      document.body.className = document.body.className.replace(/[a-zA-z_-]+-quiz/g, '');
+      document.body.className = document.body.className.replace(/[a-zA-Z_-]+-quiz/g, '');
       document.body.className += ' ' + (o.type == 'stroke' ? 'stroke-quiz multi' : o.type == 'vocab_fill' ? 'vocab_fill-quiz multi' : o.type) + '-quiz';
 
       // jump to the exercise title
@@ -1991,7 +1991,7 @@
         '<div class="result-row"><span class="result-label"><span class="en">Score:</span><span class="ja">得点：</span></span><span id="completion-score">' + Kantan.stats.score + '%</span></div>'+
         '<div class="result-row"><span class="result-label"><span class="en">Completion Time:</span><span class="ja">かかった時間：</span></span>' + timer.innerHTML + '</div>'+
         '<div class="result-row"><span class="result-label"><span class="en">Record:</span><span class="ja"><span class="ja">最速記録：</span></span></span><span id="completion-record"></span></div>'+
-        '<div class="result-row"><span class="result-label"><span class="en">Completed:</span><span class="ja"><span class="en">Completed:</span><span class="ja">完了回数：</span></span></span><span id="times-completed"></span></div>'+
+        '<div class="result-row"><span class="result-label"><span class="en">Completed:</span><span class="ja">完了回数：</span></span><span id="times-completed"></span></div>'+
         (Kantan.pref.SRS == 'true' ? '<div class="result-row"><span class="result-label"><span class="en">Next Review:</span><span class="ja">次の復習：</span></span><span id="review-date"></span></div>' : '')+
         '<div class="result-row center">'+
           '<p>'+
@@ -2043,7 +2043,7 @@
       // save results in local storage
       if (storageOK && (Kantan.active.exercise && Kantan.active.exercise.length > 0) && !/references|tools/.test(Kantan.active.exercise[0])) {
         var lesson = Kantan.active.exercise[0].replace('lesson-', ''),
-            lessonsResults = JSON.parse(localStorage.KantanResults) || {},
+            lessonsResults = localStorage.KantanResults ? JSON.parse(localStorage.KantanResults) : {},
             result = unpackExerciseData(lessonsResults[lesson]),
             newDate = false,
             secondsToTime = function (duration) {
@@ -2885,7 +2885,7 @@
         // return the parsed string
         return str.replace(/{NAME}/gm, Kantan.chat.username) // username var
                   // emoji
-                  .replace(/:(.*?):/gmi, function(M, $1) {
+                  .replace(/(?<![\w:]):([^\s:]+):(?![\w:])/gi, function(M, $1) {
                     return '<img class="emote" src="' + getPaths() + 'resources/images/kanny/emotes/' + $1.toLowerCase() + '.webp">'
                   })
                   // ensure links always open in a new tab
@@ -3227,12 +3227,12 @@
       }
       
       // apply the underline for the caller and the siblings next to it
-      caller.className += 'ul-color inline';
+      caller.className += ' ul-color inline';
       caller.dataset.mistakes = answer == '0' ? 1 : 0;
       next = caller.nextSibling;
       
       while (next) {
-        next.className += 'ul-color inline';
+        next.className += ' ul-color inline';
         next.dataset.mistakes = answer == '0' ? 1 : 0;
         next = next.nextSibling;
       }
@@ -3526,7 +3526,7 @@
             '<p>Your answer is <span class="t-green">correct</span>! Good job!</p>'+
             
             '<div class="mid-title">Your Answer</div>'+
-            '<div class="t-green">' + input.value + '</div><br>'+
+            '<div class="t-green">' + escapeHTML(input.value) + '</div><br>'+
             
             '<div class="mid-title">Correct Answer' + (data.answer2 ? 's' : '') + '</div>'+
             answers + note;
@@ -3652,7 +3652,7 @@
           
           var button = document.getElementById('mark-as-read'),
               path = window.location.pathname.replace(/.*?\/lessons\/lesson-(\d+\/.*?)\/.*/, '$1'),
-              results = Kantan.exerciseResults || JSON.parse(localStorage.KantanResults),
+              results = Kantan.exerciseResults || (localStorage.KantanResults ? JSON.parse(localStorage.KantanResults) : {}),
               read;
           
           // marks read
@@ -4218,7 +4218,7 @@
         if (storageOK) {
           var button = document.getElementById('mark-as-read'),
               path = window.location.pathname.replace(/.*?\/lessons\/lesson-(\d+\/.*?)\/.*/, '$1'),
-              results = Kantan.exerciseResults || JSON.parse(localStorage.KantanResults);
+              results = Kantan.exerciseResults || (localStorage.KantanResults ? JSON.parse(localStorage.KantanResults) : '');
 
           // unmarks read
           if (results[path] == 'R') {
@@ -4327,11 +4327,9 @@
             Kantan.IMEMode = Kantan.IMEMode ? Kantan.IMEMode : 'Hiragana';
             
             for (; i < j; i++) {
-              for (; i < j; i++) {
-                wanakana.bind(input[i], {
-                  IMEMode: 'to' + Kantan.IMEMode
-                });
-              }
+              wanakana.bind(input[i], {
+                IMEMode: 'to' + Kantan.IMEMode
+              });
             }
 
             // update button states
@@ -4424,7 +4422,7 @@
             
             // exclude words from this instance of TinySegmenter
             if (a[i].dataset.exclude && a[i].dataset.exclude != 'all') {
-              for (var word = a[i].dataset.exclude.split(','), k = 0, l = a.length; k < l; k++) {
+              for (var word = a[i].dataset.exclude.split(','), k = 0, l = word.length; k < l; k++) {
                 segmenter.removeWord(word[k]);
               }
             }
@@ -5246,8 +5244,8 @@
         if (Kantan.quickJisho.hidden) {
           Kantan.quickJisho.toggle();
         }
-
-        Kantan.quickJisho.cache.search.value = ''.trim ? Kantan.quickJisho.selectedText.trim() : Kantan.quickJisho.selectedText;
+        
+        Kantan.quickJisho.cache.search.value = (Kantan.quickJisho.selectedText || '').trim();
         Kantan.quickJisho.search(Kantan.quickJisho.cache.search.value);
 
         // hide the selector search
@@ -5570,14 +5568,14 @@
             result += '<span class="answer-diff">';
             inDiff = true;
           }
-          result += str1.charAt(x);
+          result += escapeHTML(str1.charAt(x));
         } else {
           // the character is in str2
           if (inDiff) {
             result += '</span>';
             inDiff = false;
           }
-          result += str1.charAt(x);
+          result += escapeHTML(str1.charAt(x));
         }
       }
 
@@ -6107,7 +6105,7 @@
     // purges exercise IDs that no longer exist
     // IDs = array, usually passed from parseReviewLinks which checks internally if an exercise exists or not
     purgeBadExercises : function (IDs) {
-      for (var data = JSON.parse(localStorage.KantanResults), i = 0, j = IDs.length; i < j; i++) {
+      for (var data = localStorage.KantanResults ? JSON.parse(localStorage.KantanResults) : {}, i = 0, j = IDs.length; i < j; i++) {
         delete data[IDs[i]];
       }
       
@@ -6142,7 +6140,7 @@
         buttonColor : 'green',
 
         callback : function () {
-          var results = JSON.parse(localStorage.KantanResults),
+          var results = localStorage.KantanResults ? JSON.parse(localStorage.KantanResults) : {},
               data = unpackExerciseData(results[caller.dataset.exercise]),
               due = document.getElementById('reviews-due'),
               retired = document.querySelector('#reviews-retired ul'),
@@ -6198,7 +6196,7 @@
         buttonColor : 'red',
 
         callback : function () {
-          var results = JSON.parse(localStorage.KantanResults),
+          var results = localStorage.KantanResults ? JSON.parse(localStorage.KantanResults) : {},
               data = unpackExerciseData(results[caller.dataset.exercise]),
               upcoming = caller.parentNode.parentNode.previousSibling && caller.parentNode.parentNode.previousSibling.className == 'sub-lesson-title' ? caller.parentNode.parentNode : null,
               retired = document.getElementById('reviews-retired'),
@@ -6262,7 +6260,7 @@
         buttonColor : 'red',
 
         callback : function () {
-          var results = JSON.parse(localStorage.KantanResults),
+          var results = localStorage.KantanResults ? JSON.parse(localStorage.KantanResults) : {},
               retired = document.getElementById('reviews-retired'),
               exercises = retired.querySelectorAll('ul li'), i = 0, j = exercises.length,
               tabRetired = document.getElementById('tab-retired');

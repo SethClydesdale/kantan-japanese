@@ -3208,7 +3208,7 @@
 
         var parsed = String(str)
           .replace(/{NAME}/g, 'Classmate')
-          .replace(/:(.*?):/gmi, function (M, emote) {
+          .replace(/(?<![\w:]):([^\s:]+):(?![\w:])/gi, function (M, emote) {
             return '<img class="emote" src="../../../resources/images/kanny/emotes/' + encodeURIComponent(emote.toLowerCase()) + '.webp" alt=":' + escapeHTML(emote) + ':">';
           })
           .replace(/<a /gi, '<a target="_blank" rel="noopener noreferrer" ');
