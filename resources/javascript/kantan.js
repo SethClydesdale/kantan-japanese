@@ -2537,9 +2537,14 @@
       
       // write a message into the chat
       write : function (data) {
-        // skip a score-based message if the user's score (problems correctly solved) is not equal to the requirement for the message
-        if (typeof data.score != 'undefined' && data.score != Kantan.chat.score) {
-          return Kantan.chat.progress();
+        // skip a score-based message if the user's score (problems correctly solved) is not equal to (or less than) the requirement for the message
+        if (typeof data.score != 'undefined') {
+          if (
+            (!data.lessThan && data.score != Kantan.chat.score) ||
+            (data.lessThan && data.score > Kantan.chat.score)
+          ) {
+            return Kantan.chat.progress();
+          }
         }
         
         // breaks out of current message list and starts a new one

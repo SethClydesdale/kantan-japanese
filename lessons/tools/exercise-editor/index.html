@@ -467,7 +467,7 @@
       }
 
       .chat-item-header .chat-delay-label,
-      .chat-item-header .chat-score-condition-label {
+      .chat-item-header .chat-score-condition-label, .chat-less-than-label {
         flex:0 1 160px;
       }
 
@@ -664,7 +664,7 @@
         background:#39C;
         border-radius:6px 6px 0px 0px;
         margin-bottom:6px;
-        padding:6px 12px;;
+        padding:6px 12px;
         margin-left:-9.5px;
         margin-right:-9.5px;
         margin-top:-9.5px;
@@ -736,15 +736,30 @@
       font-size:14px;
       font-weight:normal;
       color:#FFF;
-      border:2px solid;
+      border:2px solid #D71;
       background-color:#E82;
-      border-color:#D71;
       border-radius:5px;
       display:inline-block;
       padding:2px 4px;
       position:absolute;
       right:5px;
       top:5px;
+    }
+      
+    [data-condition]:after {
+      content:'=' attr(data-condition);
+      font-size:14px;
+      color:#FFF;
+      background-color:#E82;
+      border:2px solid #D71;
+      border-radius:5px;
+      display:inline-block;
+      padding:2px 4px;
+      margin:5px;
+    }
+      
+    [data-condition][data-less-than="true"]:after {
+      content:'<' attr(data-condition);
     }
     </style>
     <script src="../../../resources/javascript/head.js"></script>
@@ -1507,6 +1522,7 @@
             inputPlaceholderValue = inputReply.placeholder != null ? String(inputReply.placeholder) : '',
             scoreEnabled = hasScore(item),
             scoreValue = scoreEnabled ? item.score : '',
+            lessThanChecked = item.lessThan === true ? 'checked' : '',
             messageTranslationFieldId = getChatTranslationFieldId();
 
         if (replies.length) {
@@ -1553,6 +1569,10 @@
 
             <label class="chat-score-condition-label chat-score-wrap" ${scoreEnabled ? '' : 'hidden'}>Score condition:
               <input type="number" class="chat-score" value="${scoreValue !== '' ? escapeAttribute(scoreValue) : ''}" placeholder="0" oninput="updatePreview()">
+            </label>
+            
+            <label class="chat-less-than-label chat-score-wrap" ${scoreEnabled ? '' : 'hidden'}>
+              <input type="checkbox" class="chat-less-than kantan_input_hidden" ${lessThanChecked} onchange="updatePreview()">${pseudoCheckboxHTML()} Less than
             </label>
 
             <div class="chat-item-index-container"><input type="number" class="chat-item-index" min="1" value="1" onchange="changeChatItemIndex(this)"></div>
@@ -1663,8 +1683,8 @@
         }
         
         var scoreBox = getModeScoreCheckbox(row, mode),
-            scoreWrap = row.querySelector('.chat-item-header .chat-score-wrap');
-        if (scoreWrap) scoreWrap.hidden = !(scoreBox && scoreBox.checked);
+            scoreWraps = getDirectChildByClass(row, 'chat-item-header').querySelectorAll(':scope > .chat-score-wrap');
+        scoreWraps.forEach(function(wrap) { wrap.hidden = !(scoreBox && scoreBox.checked); });
 
         if (mode === 'reply') {
           var repliesList = activeBlock ? activeBlock.querySelector('.chat-replies') : null;
@@ -1689,14 +1709,18 @@
           if (box) box.checked = cb.checked;
         });
 
-        var wrap = row.querySelector('.chat-item-header .chat-score-wrap');
-        if (!wrap) return;
+        var header = getDirectChildByClass(row, 'chat-item-header');
+        if (!header) return;
 
-        wrap.hidden = !cb.checked;
+        header.querySelectorAll(':scope > .chat-score-wrap').forEach(function(wrap) {
+          wrap.hidden = !cb.checked;
+        });
 
         if (!cb.checked) {
-          var input = wrap.querySelector('.chat-score');
+          var input = header.querySelector(':scope > .chat-score-wrap .chat-score');
           if (input) input.value = '';
+          var lessThan = header.querySelector(':scope > .chat-less-than-label .chat-less-than');
+          if (lessThan) lessThan.checked = false;
         }
       }
       
@@ -2260,7 +2284,9 @@
             delay = parseMaybeNumber(row.querySelector('.chat-delay').value),
             score = getEnabledScore(row),
             newListEl = row.querySelector('.chat-new-list'),
-            newList = newListEl ? newListEl.checked : false;
+            newList = newListEl ? newListEl.checked : false,
+            lessThanEl = row.querySelector('.chat-item-header .chat-less-than'),
+            lessThan = lessThanEl ? lessThanEl.checked : false;
 
         if (mode === 'delay') {
           if (delay !== null) data.delay = delay;
@@ -2275,7 +2301,10 @@
 
           if (message) data.message = message;
           if (translation) data.translation = translation;
-          if (score !== null) data.score = score;
+          if (score !== null) {
+            data.score = score;
+            if (lessThan) data.lessThan = true;
+          }
           if (newList) data.newList = true;
 
         } else if (mode === 'reply') {
@@ -2296,7 +2325,10 @@
             data.translation = replyTranslations;
           }
           if (isProblem) data.problem = true;
-          if (score !== null) data.score = score;
+          if (score !== null) {
+            data.score = score;
+            if (lessThan) data.lessThan = true;
+          }
 
         } else if (mode === 'info') {
           var info = row.querySelector('.chat-info').value.trim();
@@ -3025,6 +3057,11 @@
             replyItem.score = cloned.score;
             delete messageItem.score;
           }
+          
+          if (cloned.lessThan !== undefined) {
+            replyItem.lessThan = cloned.lessThan;
+            delete messageItem.lessThan;
+          }
 
           if (cloned.newList) {
             replyItem.newList = true;
@@ -3202,6 +3239,11 @@
       function escapeChatPreviewHTML(str) {
         return escapeHTML(str || '');
       }
+      
+      function chatConditionAttrs(item) {
+        if (item.score == null) return '';
+        return ' data-condition="' + escapeAttribute(item.score) + '"' + (item.lessThan === true ? ' data-less-than="true"' : '');
+      }
 
       function parseChatPreviewText(str) {
         if (!str) return '';
@@ -3224,7 +3266,7 @@
       function renderChatPreviewMessageRows(item) {
         var content = '',
             linkPath = item._editorNodePath || item._editorLinkPath || '',
-            linkAttrs = ' data-chat-link-path="' + escapeAttribute(linkPath) + '" data-chat-link-type="item"';
+            linkAttrs = ' data-chat-link-path="' + escapeAttribute(linkPath) + '" data-chat-link-type="item"' + chatConditionAttrs(item);
 
         if (item.message) {
           content += '<div class="message-row"' + linkAttrs + '><div class="message' + (item.translation ? ' chat-preview-translatable' : '') + '">' +
@@ -3283,7 +3325,8 @@
           }
         });
 
-        return '<div class="message-box left-side" data-chat-link-path="' + escapeAttribute(item._editorLinkPath || '') + '" data-chat-link-type="item">' +
+        return '<div class="message-box left-side" data-chat-link-path="' + escapeAttribute(item._editorLinkPath || '') + '" data-chat-link-type="item"' +
+          chatConditionAttrs(item) + '>' +
           '<div class="reply-box' + problem + '">' +
             '<div class="reply-title"></div>' +
             opts +

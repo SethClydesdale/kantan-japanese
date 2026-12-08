@@ -439,7 +439,12 @@
                 }
               ]
             ],
-            '〇67'
+            [
+              '〇67',
+              {
+                message : 'Correct! :XD:'
+              }
+            ]
           ],
           problem : true
         },
@@ -459,7 +464,7 @@
         },
         
         {
-          delay : 2000,
+          delay : 3000,
           message : 'ろくなな！ろくななぁ！！ :XD:',
           translation : 'Six seven! Six sevennn!! :XD:'
         },
@@ -478,6 +483,9 @@
                 {
                   message : 'ろくななあぁ！！！',
                   translation : 'SIX SEVENNNNN!!!'
+                },
+                {
+                  delay : 1000
                 },
                 {
                   delay : 2000,
@@ -626,12 +634,12 @@
         },
         
         {
-          delay : 3000,
+          delay : 4000,
           message : 'Numbers have loooots of pronunciations or "readings" in Japanese and any of these can be used to create a ごろあわせ that sounds like an actual word!'
         },
         
         {
-          delay : 4000,
+          delay : 5000,
           message : 'For this one, it\'s read...<br>1 (hi; from <ruby>ひとつ<rt><ruby>hitotsu<rt>one</rt></ruby></rt></ruby>)<br>3 (mi; from <ruby>みっつ<rt><ruby>mittsu<rt>three</rt></ruby></rt></ruby>)<br>2 (tsu; from <ruby>ツー<rt><ruby>tsuu<rt>two</rt></ruby></rt></ruby>)'
         },
         
@@ -655,23 +663,37 @@
         },
         
         {
+          reply : [
+            'You certainly caught me off guard for a second there.'
+          ]
+        },
+        
+        {
+          message : 'All according to <ruby>けいかく<rt><ruby>keikaku<rt>plan</rt></ruby></rt></ruby>... Niheehee :XD:'
+        },
+        
+        {
+          delay : 1000
+        },
+        
+        {
           delay : 2000,
-          message : 'There\'s other fun ごろあわせ, too!',
+          message : 'Oh and I almost forgot, but there\'s other fun ごろあわせ too!',
           newList : true
         },
         
         {
-          delay : 2000,
+          delay : 3000,
           message : 'Like 39 (<ruby>さんきゅう<rt>sankyuu</rt></ruby>) which sounds like "Thank you" or 4649 (<ruby>よろしく<rt>yoroshiku</rt></ruby>) which, well, sounds like よろしく！'
         },
         
         {
-          delay : 3000,
-          message : 'You should look up more and play around with them sometime!'
+          delay : 4000,
+          message : 'Here\'s a page with more info on it in case you want to read up on it more!<br><a href="https://en.wikipedia.org/wiki/Japanese_wordplay" target="_blank">https://en.wikipedia.org/wiki/Japanese_wordplay</a>'
         },
         
         {
-          delay : 500
+          delay : 1000
         },
         
         {
@@ -720,6 +742,7 @@
         },
         
         {
+          delay : 3000,
           message : 'People always think I\'m younger, so that\'s why I like messing with them by saying I\'m WAY older :XD:'
         },
         
@@ -759,7 +782,7 @@
         },
         
         {
-          message : 'I\'ll make them super tricky too  :azoos:'
+          message : 'I\'ll make them super tricky too, to challenge that brain of yours :azoos:'
         },
         
         {
@@ -770,6 +793,10 @@
         
         {
           message : 'I\'ll be gentle :^^:'
+        },
+        
+        {
+          delay : 500
         },
         
         {
@@ -858,7 +885,8 @@
         },
         
         {
-          message : 'Now for the last number... 800!'
+          message : 'Now for the last number... 800!',
+          newList : true
         },
         
         {
@@ -889,6 +917,7 @@
                   message : 'You got it!! :XD:'
                 },
                 {
+                  delay : 3000,
                   message : 'This one is a lot like <ruby>ろっぴゃく<rt>600</rt></ruby> where <ruby>ひゃく<rt>hyaku</rt></ruby> changes to <ruby>ぴゃく<rt>pyaku</rt></ruby> when <ruby>はち<rt>hachi</rt></ruby> comes before it'
                 },
                 {
@@ -931,21 +960,45 @@
         
         {
           reply : [
-            'You weren\'t kidding about those last few being tricky.'
-          ]
-        },
-        
-        {
-          message : 'Yep! Those three exceptions for ひゃく are no joke!'
-        },
-        
-        {
-          message : 'Always remember that <ruby>ひゃく<rt>hyaku</rt></ruby> changes to <ruby>びゃく<rt>byaku</rt></ruby> with <ruby>さん<rt>san</rt></ruby> and <ruby>っぴゃく<rt>ppyaku</rt></ruby> with <ruby>ろ(く)<rt>ro(ku)</rt></ruby> and <ruby>は(ち)<rt>ha(chi)</rt></ruby>!'
-        },
-        
-        {
-          reply : [
-            'Thanks, I\'ll be sure to remember that!'
+            [
+              'You weren\'t kidding about those last few being tricky.',
+              [
+                {
+                  message : 'Yep! Those three exceptions for ひゃく are no joke!'
+                },
+                {
+                  message : 'Always remember that <ruby>ひゃく<rt>hyaku</rt></ruby> changes to <ruby>びゃく<rt>byaku</rt></ruby> with <ruby>さん<rt>san</rt></ruby> and <ruby>っぴゃく<rt>ppyaku</rt></ruby> with <ruby>ろ(く)<rt>ro(ku)</rt></ruby> and <ruby>は(ち)<rt>ha(chi)</rt></ruby>!'
+                },
+                {
+                  reply : [
+                    'Thanks, I\'ll be sure to remember that!'
+                  ]
+                }
+              ]
+            ],
+            [
+              'You called those numbers tricky? They were easy!',
+              [
+                {
+                  message : 'Hey! Don\'t get carried away just because you got them all correct! :pout:',
+                  score : 11
+                },
+                {
+                  message : 'You never know... Kanny might just try to ambush you to put you in your place :^^:',
+                  score : 11
+                },
+                {
+                  message : 'You say that, but Kanny knows you didn\'t get every question I gave you correct :^^:',
+                  score : 11,
+                  lessThan : true
+                },
+                {
+                  message : 'So don\'t get so carried away! :azoos:',
+                  score : 11,
+                  lessThan : true
+                }
+              ]
+            ]
           ]
         },
         
@@ -978,12 +1031,13 @@
         },
         
         {
-          message : 'Let\'s see if you can handle this!! :azoos:'
+          delay : 2000,
+          message : 'Now let\'s see if you can handle this!! :azoos:'
         },
         
         {
           delay : 3000,
-          message : 'ななひゃくななじゅうなな'
+          message : 'ななひゃくななじゅうなな！'
         },
         
         {
@@ -1029,7 +1083,7 @@
         },
         
         {
-          delay : 500
+          delay : 1000
         },
         
         {
@@ -1077,7 +1131,7 @@
         },
         
         {
-          delay : 500
+          delay : 1000
         },
         
         {
@@ -1100,7 +1154,7 @@
         },
         
         {
-          delay : 500
+          delay : 1000
         },
         
         {
@@ -1127,7 +1181,7 @@
                   message : 'Okay, but you can only have it if you get 100% next time I test you! :^^:'
                 },
                 {
-                  message : 'Until then, bye-bye! :XD:'
+                  message : 'Until then, bye-byeee! :XD:'
                 }
               ]
             ]
