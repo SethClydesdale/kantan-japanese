@@ -70,6 +70,7 @@ window.KantanExercises = [
   'lesson-0/numbers-practice-1|Practice: Reading Numbers 1',
   'lesson-0/numbers-practice-2|Practice: Reading Numbers 2',
   'lesson-0/numbers-practice-3|Practice: Reading Numbers 3',
+  'lesson-0/chat-4|Let\'s Chat with Kan-tan: Numbers',
   '#Kanji',
   'lesson-0/kanji-list|Kanji List',
   'lesson-0/kanji-1|Kanji Practice: Meanings',

@@ -15,7 +15,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta property="og:site_name" content="sethclydesdale.github.io">
-    <meta property="og:url" content="https://sethclydesdale.github.io/kantan-japanese/{PATH_TO_PAGE}">
+    <meta property="og:url" content="https://sethclydesdale.github.io/kantan-japanese/lessons/lesson-0/chat-4/">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://sethclydesdale.github.io/kantan-japanese/resources/images/kantan-thumb.webp">
     <meta name="twitter:card" content="summary">
@@ -60,7 +60,7 @@
     <script>Kantan.generateQuiz({
       authors : 'Kan-tan',
       type : 'chat',
-      info : 'Practice what you have learned about numbers and counting in Japanese with Kan-tan!',
+      info : 'Practice what you have learned about numbers and counting in Japanese with Kan-tan!<br>It is recommended that you have read our article on <a href="../article-15/' + Kantan.local + '" target="_blank">Japanese Numbers and Counting</a> before doing this exercise.',
 
       quizlet : [
         {
@@ -114,6 +114,19 @@
         
         {
           reply : [
+            [
+              'English please.',
+              [
+                {
+                  message : 'I refuse! :^^:'
+                },
+                {
+                  reply : [
+                    'WHAT!? WHY!?'
+                  ]
+                }
+              ]
+            ],
             'What!? Why?'
           ]
         },
@@ -199,11 +212,11 @@
                   message : 'Nope! よん is 4 which is what I\'m supposed to say next-- not you!'
                 },
                 {
-                  delay : 2000,
+                  delay : 3000,
                   message : 'After に (2) comes さん (3)!'
                 },
                 {
-                  delay : 2000,
+                  delay : 3000,
                   message : 'I can see how you mixed them up though, since they both have ん in them.'
                 }
               ]
@@ -355,12 +368,16 @@
         },
         
         {
-          delay : 500
+          delay : 1000
         },
         
         {
-          message : 'That was a fun warm-up, wasn\'t it?',
+          message : 'We did it!',
           newList : true
+        },
+        
+        {
+          message : 'That was a fun warm-up, wasn\'t it?'
         },
         
         {
@@ -465,8 +482,13 @@
         
         {
           delay : 3000,
-          message : 'ろくなな！ろくななぁ！！ :XD:',
+          message : '<ruby>ろくなな<rt>roku nana</rt></ruby>！<ruby>ろくななぁ<rt>roku nanaa</rt></ruby>！！ :XD:',
           translation : 'Six seven! Six sevennn!! :XD:'
+        },
+        
+        {
+          delay : 1,
+          image : 'resources/images/kanny/kanny_67.gif'
         },
         
         {
@@ -579,7 +601,7 @@
         
         {
           reply : [
-            'Wait, you\'re 132 years old!?'
+            'WAIT! YOU\'RE 132 YEARS OLD!?'
           ]
         },
         
@@ -610,7 +632,7 @@
               ]
             ],
             [
-              'OK, Grandma Kanny.',
+              'OK, Granny Kanny.',
               [
                 {
                   message : 'Guh...'
@@ -664,20 +686,32 @@
         
         {
           reply : [
-            'You certainly caught me off guard for a second there.'
+            [
+              'You certainly caught me off guard there for a second.',
+              {
+                message : 'All according to <ruby>けいかく<rt><ruby>keikaku<rt>plan</rt></ruby></rt></ruby>... Niheehee :=v=:'
+              }
+            ],
+            [
+              'I wasn\'t fooled for a second!',
+              [
+                {
+                  message : 'Liar :^^:'
+                },
+                {
+                  message : 'You sounded awfully shocked when you found out earlier :XD:'
+                }
+              ]
+            ]
           ]
         },
         
         {
-          message : 'All according to <ruby>けいかく<rt><ruby>keikaku<rt>plan</rt></ruby></rt></ruby>... Niheehee :XD:'
+          delay : 1500
         },
         
         {
-          delay : 1000
-        },
-        
-        {
-          delay : 2000,
+          delay : 3000,
           message : 'Oh and I almost forgot, but there\'s other fun ごろあわせ too!',
           newList : true
         },
@@ -689,11 +723,11 @@
         
         {
           delay : 4000,
-          message : 'Here\'s a page with more info on it in case you want to read up on it more!<br><a href="https://en.wikipedia.org/wiki/Japanese_wordplay" target="_blank">https://en.wikipedia.org/wiki/Japanese_wordplay</a>'
+          message : 'Here\'s a page with more info on it in case you want to read up on it!<br><a href="https://en.wikipedia.org/wiki/Japanese_wordplay?utm_source=kantan_japanese" target="_blank">https://en.wikipedia.org/wiki/Japanese_wordplay</a>'
         },
         
         {
-          delay : 1000
+          delay : 3000
         },
         
         {
@@ -752,10 +786,11 @@
               'Your ひみつ is safe with me!',
               [
                 {
-                  message : 'Yay!'
+                  message : 'Yay! You\'re the best :XD:'
                 },
                 {
-                  message : 'You\'re the best :XD:'
+                  delay : 2500,
+                  message : 'It\'s like we\'re partners in crime now!'
                 }
               ]
             ],
@@ -769,7 +804,7 @@
         },
         
         {
-          delay : 500
+          delay : 1000
         },
         
         {
@@ -787,12 +822,24 @@
         
         {
           reply : [
-            'Please have mercy, Kanny.'
+            [
+              'Please have mercy, Kanny...',
+              {
+                message : 'I\'ll be gentle :^^:'
+              }
+            ],
+            [
+              'Bring it on!',
+              [
+                {
+                  message : 'Oh? Fired up are we? :clueless:'
+                },
+                {
+                  message : 'Then prepare yourself for Kanny\'s unrelenting number assault!!! :XD:'
+                }
+              ]
+            ]
           ]
-        },
-        
-        {
-          message : 'I\'ll be gentle :^^:'
         },
         
         {
@@ -800,7 +847,8 @@
         },
         
         {
-          message : 'First up is... 300!'
+          message : 'First up is... 300!',
+          newList : true
         },
         
         {
@@ -980,7 +1028,7 @@
               'You called those numbers tricky? They were easy!',
               [
                 {
-                  message : 'Hey! Don\'t get carried away just because you got them all correct! :pout:',
+                  message : 'Hey! Don\'t let it go to your head just because you got them all correct! :pout:',
                   score : 11
                 },
                 {
@@ -993,7 +1041,14 @@
                   lessThan : true
                 },
                 {
-                  message : 'So don\'t get so carried away! :azoos:',
+                  message : 'So don\'t get carried away now! :azoos:',
+                  score : 11,
+                  lessThan : true
+                },
+                {
+                  reply : [
+                    'T-Touché...'
+                  ],
                   score : 11,
                   lessThan : true
                 }
@@ -1037,7 +1092,7 @@
         
         {
           delay : 3000,
-          message : 'ななひゃくななじゅうなな！'
+          message : 'ななひゃくななじゅうなな！！！'
         },
         
         {
@@ -1131,11 +1186,40 @@
         },
         
         {
+          reply : [
+            'Sorry, I failed you, Kanny...'
+          ],
+          score : 0
+        },
+        
+        {
+          message : 'Aww, don\'t worry!',
+          score : 0
+        },
+        
+        {
+          message : 'Just because you failed doesn\'t mean you can\'t start over!',
+          score : 0
+        },
+        
+        {
+          delay : 3000,
+          message : 'After all, practice makes perfect! :XD:',
+          score : 0
+        },
+        
+        {
           delay : 1000
         },
         
         {
-          message : 'I decided to end with 777 because it\'s a lucky number and I want you to have tons of good luck today!',
+          reply : [
+            'Why did you end with 777?'
+          ]
+        },
+        
+        {
+          message : 'Because it\'s a lucky number and I want you to have tons of good luck today!',
           newList : true
         },
         
@@ -1181,6 +1265,7 @@
                   message : 'Okay, but you can only have it if you get 100% next time I test you! :^^:'
                 },
                 {
+                  delay : 3000,
                   message : 'Until then, bye-byeee! :XD:'
                 }
               ]

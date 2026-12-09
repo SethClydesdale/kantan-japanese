@@ -2537,11 +2537,13 @@
       
       // write a message into the chat
       write : function (data) {
-        // skip a score-based message if the user's score (problems correctly solved) is not equal to (or less than) the requirement for the message
+        Kantan.debug && console.log('Kantan.chat.write', data);
+        
+        // skip a score-based message if the user's score (problems correctly solved) is not equal to (or greater than) the requirement for the message
         if (typeof data.score != 'undefined') {
           if (
-            (!data.lessThan && data.score != Kantan.chat.score) ||
-            (data.lessThan && data.score > Kantan.chat.score)
+            (!data.lessThan && Kantan.chat.score != data.score) ||
+            (data.lessThan && Kantan.chat.score >= data.score)
           ) {
             return Kantan.chat.progress();
           }
@@ -2604,6 +2606,7 @@
               }
               
               if (data.image) msg.className = 'message-image';
+              
               msg.innerHTML =
               // translation button
               (data.translation ? '<div class="translation-toggle"><a href="#" class="translation-toggler" onclick="Kantan.chat.translate(this); return false;">Show translation</a></div>' : '')+
@@ -2670,9 +2673,14 @@
       
       // write a reply prompt into the chat
       writeReply : function (data) {
-        // skip a score-based reply if the user's score (problems correctly solved) is not equal to the requirement for the message
-        if (typeof data.score != 'undefined' && data.score != Kantan.chat.score) {
-          return Kantan.chat.progress();
+        // skip a score-based reply if the user's score (problems correctly solved) is not equal to (or greater than) the requirement for the message
+        if (typeof data.score != 'undefined') {
+          if (
+            (!data.lessThan && Kantan.chat.score != data.score) ||
+            (data.lessThan && Kantan.chat.score >= data.score)
+          ) {
+            return Kantan.chat.progress();
+          }
         }
         
         var reply_id = Kantan.chat.reply_id;
@@ -2739,6 +2747,8 @@
       
       // write the user reply and process input data
       reply : function (data, caller) {
+        Kantan.debug && console.log('Kantan.chat.reply', data);
+        
         // input reply
         if (/button|input/i.test(caller.tagName)) {
           var reply = data.input_reply,
@@ -2789,6 +2799,8 @@
         else {
           var reply = data.reply,
               msg = data.reply[+caller.dataset.index],
+              translation = data.translation && typeof data.translation == 'string' ? data.translation :
+                            data.translation && data.translation[+caller.dataset.index] ? data.translation[+caller.dataset.index] : null,
               correct, branch, falseFlag;
           
           // increment score params if a scored problem
@@ -2818,14 +2830,14 @@
           
           // falsely display answer as incorrect to trick the user
           falseFlag = /\{FLAG:INCORRECT\}/.test(msg);
-
+          
           // insert the user's reply into the chat
           Kantan.chat.insertMessage(
             '<div id="reply_id_' + data.reply_id + '" class="message-box right-side' + (data.problem ? ' reply-' + ((correct && !falseFlag) ? 'correct' : 'wrong') : '') + (falseFlag ? ' falseIncorrect' : '') + '">'+
               '<div class="message-list">'+
                 '<div class="message-row"><div class="message">'+
                   // translation button
-                  (data.translation ? '<div class="translation-toggle"><a href="#" class="translation-toggler" onclick="Kantan.chat.translate(this); return false;">Show translation</a></div>' : '')+
+                  (translation ? '<div class="translation-toggle"><a href="#" class="translation-toggler" onclick="Kantan.chat.translate(this); return false;">Show translation</a></div>' : '')+
             
                   // standard message
                   '<span class="message-original">'+
@@ -2833,7 +2845,7 @@
                   '</span>'+
             
                   // translated message
-                  (data.translation ? '<span class="message-translated" style="display:none;">'+
+                  (translation ? '<span class="message-translated" style="display:none;">'+
                     Kantan.chat.parseMsg(data.translation[+caller.dataset.index])+
                   '</span>' : '')+
                 '</div></div>'+
@@ -5400,7 +5412,7 @@
       KantanModal.open({
         title : 'Image Viewer',
         content : '<div class="center"><img src="' + img + '" style="max-width:none;"></div>'+
-                  (src ? '<hr><div class="center" style="padding-bottom:3px;"><b>Source:</b> <a href="' + src + '?ref=kantan_japanese" target="_blank">' + src + '</a></div>' : ''),
+                  (src ? '<hr><div class="center" style="padding-bottom:3px;"><b>Source:</b> <a href="' + src + '?utm_source=kantan_japanese" target="_blank">' + src + '</a></div>' : ''),
         fullscreen : true
       });
     },

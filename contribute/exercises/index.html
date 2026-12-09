@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" prefix="og: http://ogp.me/ns#" class="lang-en">
   <head>
     <meta charset="UTF-8">
@@ -39,7 +39,7 @@
         <h2 class="content-title" id="writing-help">How to Contribute to our Exercises</h2>
         <div id="article-info" class="panel generic">
           <div id="author-list">Seth</div>
-          <div id="publish-date">4/14/2026<span id="revision-date">11/12/2026</span></div>
+          <div id="publish-date">4/14/2026<span id="revision-date">12/08/2026</span></div>
         </div>
         <div id="article-content">
           <p>Do you want to make a revision to one of our exercises or create an entirely new one? If so, read on to learn how!</p>
@@ -127,7 +127,7 @@
                 <li><b>Authors:</b> This is where the list of authors for an exercise goes. Normally there's only one, but if someone makes considerable contributions to an exercise we will add them to the list. Multiple authors should be separated by a comma, like so: <code>Seth, Kan-tan, Mishy</code>. If you're creating your very own exercise, make sure to sign your name here!</li>
               </ul>
             </li>
-            <li>This is the toolbar used for inserting HTML formatting elements (Please see <a href="https://www.w3schools.com/html/?ref=kantan_japanese" target="_blank">this website</a> if you're new to HTML). For Vocabulary Exercises, we mainly use these elements in the example sentences, such as applying a <b class="main-color">highlight</b> for keywords and <ruby class="always-visible">振り仮名<rt>furigana</rt></ruby> for kanji. Multiple Choice can also make use of HTML formatting for furigana and other things. Where you'll be using these buttons the most, however, is Written Exercises as they are built entirely with HTML.</li>
+            <li>This is the toolbar used for inserting HTML formatting elements (Please see <a href="https://www.w3schools.com/html/?utm_source=kantan_japanese" target="_blank">this website</a> if you're new to HTML). For Vocabulary Exercises, we mainly use these elements in the example sentences, such as applying a <b class="main-color">highlight</b> for keywords and <ruby class="always-visible">振り仮名<rt>furigana</rt></ruby> for kanji. Multiple Choice can also make use of HTML formatting for furigana and other things. Where you'll be using these buttons the most, however, is Written Exercises as they are built entirely with HTML.</li>
             <li>This is where you will build your exercise! The UI changes depending on the exercise type, but generally, Vocab, Kanji, and Multiple Choice all use a similar form-based UI where you can fill things in. Written Exercises on the other hand are more advanced and just have a big textarea for inserting HTML and quiz elements from our toolbar.</li>
             <li>To the right is a big preview of what your exercise will look like. As you type, it will automatically update. In some instances, such as when editing written exercises, the auto-reload might interfere with editing, so you can turn it off by clicking the <b>Auto-reload</b> checkbox at the bottom of the preview and use the manual refresh button instead. Also, if you need to get a better look at the preview, click the <b>Fullscreen</b> button below it to switch to the fullscreen preview mode.</li>
             <li>
@@ -237,7 +237,7 @@
 
 
           <h4 id="written" class="sub-title">Written Exercise Formatting</h4>
-          <p>Written Exercises are formatted using HTML. If you're not familiar with HTML, you can learn about it <a href="https://www.w3schools.com/html/?ref=kantan_japanese" target="_blank">here</a>. Our formatting is pretty simple and straightforward overall though, so even if you don't know HTML you can get by just fine using the formatting buttons in our editor. Here are some tips for formatting Written Exercises:</p>
+          <p>Written Exercises are formatted using HTML. If you're not familiar with HTML, you can learn about it <a href="https://www.w3schools.com/html/?utm_source=kantan_japanese" target="_blank">here</a>. Our formatting is pretty simple and straightforward overall though, so even if you don't know HTML you can get by just fine using the formatting buttons in our editor. Here are some tips for formatting Written Exercises:</p>
           <ul>
             <li>
               Start the quiz or each section of a quiz with a description block (buttons <b>desc</b> and <b>desc 2</b>) that tells the student what to do.
@@ -337,6 +337,7 @@
             <li>This is where you will actually edit the chat. The default block type is a "message" block which are messages sent by Kan-tan. There are also "Reply" blocks used for general replies and answers, "Dely" blocks for creating a pause that delays the next message, "Info" blocks for inserting information into the chat, and more. Any block can be changed using the "Type" selection box. Some other important things to note are:
               <ul>
                 <li><b>Score condition</b> limits the visibility of a message based on the user's total score. For example, if you set it to 4 and the user previously answered all four questions correctly, then they will see this message. But if they don't get four answers correct, they won't see this message.</li>
+                <li><b>Less than</b> is a modifier for the score condition. It changes the behavior to only show this message if the user's total score is LESS THAN the specified value. So if you set the score to 5, it will only show this message if the user's score is less than 5.</li>
                 <li><b>Translation</b> is used for showing a translation for messages or replies written in Japanese.</li>
                 <li><b>Start new group</b> is used for separating Kan-tan's messages into a new group to aid with readability and to separate dialogue into sections based on their content.</li>
                 <li><b>Delay</b> is both a type and an option on all blocks. The option on the message blocks in particular is used to alter how long it takes for Kan-tan's next message to show up. If a previous message had a lot of text, I recommend setting the delay to 2000-4000 or more to give the user more time to read before the next message appears.</li>
@@ -473,7 +474,7 @@
           <p>To submit your exercise/revision for review, please follow the steps below:</p>
 
           <ol>
-            <li>To start, you first need to <a href="https://github.com/signup?ref=kantan_japanese" target="_blank"><b>create a GitHub account</b></a>, if you don't have one yet.</li>
+            <li>To start, you first need to <a href="https://github.com/signup?utm_source=kantan_japanese" target="_blank"><b>create a GitHub account</b></a>, if you don't have one yet.</li>
             <li>Once you've created your account, <a href="https://github.com/SethClydesdale/kantan-japanese/issues/new"><b>open a new issue</b></a> in our repository.</li>
             <li><b>Give the issue a relevant title</b>, such as "[Exercise Submission] TITLE" or "[Exercise Revision] TITLE" so our maintainers know at a glance what your issue is about.</li>
             <li>Next, in the textarea, <b>let us know a bit about what you're submitting</b>, if you like. If it's a revision, let us know what you changed or added. If it's a new exercise, let us know a bit about what it tests students on and where you might like us to put it.</li>
@@ -487,8 +488,8 @@
           <p>Submitting via PR requires a bit more work, but if you'd like to do that, please follow the steps below:</p>
 
           <ol>
-            <li>To start, you first need to <a href="https://github.com/signup?ref=kantan_japanese" target="_blank"><b>create a GitHub account</b></a>, if you don't have one yet.</li>
-            <li>Once you've created your account, navigate to <a href="https://github.com/SethClydesdale/kantan-japanese"><b>our repository</b></a> and <b>fork it</b>. (<a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo?ref=kantan_japanese" target="_blank">Click here</a> to learn about forking)</li>
+            <li>To start, you first need to <a href="https://github.com/signup?utm_source=kantan_japanese" target="_blank"><b>create a GitHub account</b></a>, if you don't have one yet.</li>
+            <li>Once you've created your account, navigate to <a href="https://github.com/SethClydesdale/kantan-japanese"><b>our repository</b></a> and <b>fork it</b>. (<a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo?utm_source=kantan_japanese" target="_blank">Click here</a> to learn about forking)</li>
             <li>
               Once forked, you can edit any of the files in your forked version of our repository. From here, things change a bit depending on what you're doing:
               <ul>
@@ -498,7 +499,7 @@
             </li>
             <li>When you're finished, click <b>Commit changes</b> to save them. (Ignore this if not using the web interface)</li>
             <li><b>[Optional]</b> If you would like to also handle integrating your exercise into the website, <a href="#integrating"><b>click here</b></a> for additional steps.</li>
-            <li>Now, the next step is to <a href="https://github.com/SethClydesdale/kantan-japanese/pulls"><b>make a pull request in our repository</b></a>. (<a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request?ref=kantan_japanese">Click here</a> to learn about pull requests)</li>
+            <li>Now, the next step is to <a href="https://github.com/SethClydesdale/kantan-japanese/pulls"><b>make a pull request in our repository</b></a>. (<a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request?utm_source=kantan_japanese">Click here</a> to learn about pull requests)</li>
             <li><b>Give the PR a relevant title</b>, such as "[Exercise Submission] TITLE" or "[Exercise Revision] TITLE" so our maintainers know at a glance what your PR is about.</li>
             <li><b>Let us know what you changed or added</b> in your PR in the textarea.</li>
             <li>Review everything one last time, and if you're happy, <b>submit your PR</b> for review.</li>
