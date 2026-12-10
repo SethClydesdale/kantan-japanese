@@ -1722,8 +1722,8 @@
       
       // add dictionary for looking up words, but not for vocab exercises, since that would be cheating!
       // also disabled in the appendix and stroke order exercises
-      if (Kantan.debug || (!/drag|kana|drawing|stroke/.test(o.type) && !Kantan.vocabJisho)) {
-        if (Kantan.debug || (o.format && !/vocab|kana|numbers/.test(o.format)) || !o.format) {
+      if (Kantan.debug || (!/drag|kana|drawing|stroke|chat/.test(o.type) && !Kantan.vocabJisho)) {
+        if (Kantan.debug || (o.format && !/vocab|kana|numbers|chat/.test(o.format)) || !o.format) {
           Kantan.quickJisho.create();
         }
       }
