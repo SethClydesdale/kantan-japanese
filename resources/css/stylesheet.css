@@ -6865,15 +6865,11 @@ i#kantan-chat-help:hover {
 
 .message {
   color:#FFF;
-  background:#669;
+  background:#39C;
   border-radius:6px;
   padding:6px 8px;
   display:inline-block;
   position:relative;
-}
-
-.message a {
-  word-break:break-all;
 }
 
 .emote {
@@ -6900,11 +6896,12 @@ i#kantan-chat-help:hover {
 }
 
 .message a {
-  color:#9CF;
+  color:#9FF;
+  word-break:break-all;
 }
 
 .message-box.right-side .message a {
-  color:#9FF;
+  color:#9CF;
 }
 
 .message ruby rt {
@@ -6929,7 +6926,7 @@ i#kantan-chat-help:hover {
 
 .message-box.right-side .message {
   text-align:left;
-  background:#39C;
+  background:#669;
 }
 
 .message-box.left-side .message-row:first-child .message:before,
@@ -6939,14 +6936,14 @@ i#kantan-chat-help:hover {
   width:0;
   border-top:6px solid transparent;
   border-bottom:6px solid transparent;
-  border-right:9px solid #669;
+  border-right:9px solid #39C;
   position:absolute;
   top:7px;
   left:-8px;
 }
 
 .message-box.right-side .message-row .message:before {
-  border-left:9px solid #39C;
+  border-left:9px solid #669;
   border-right:none;
   left:auto;
   right:-8px;
@@ -7107,12 +7104,12 @@ i#kantan-chat-help:hover {
 .translation-toggle:before {
   content:"\f1ab";
   font-family:FontAwesomeWeb, FontAwesome;
-  color:#CCF;
+  color:#CFF;
   margin-right:5px;
 }
 
 .message-box.right-side .translation-toggle:before {
-  color:#CFF;
+  color:#CCF;
 }
 
 .translation-toggle a {
