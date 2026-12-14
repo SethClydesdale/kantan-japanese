@@ -5427,7 +5427,7 @@
       
       var img = getPaths() + 'resources/images/stroke-order/img/' + order + '.webp',
           svg = getPaths() + 'resources/images/stroke-order/svg/' + order + '.svg',
-          supLink = '<a class="button" href="' + (opt.kana ? getPaths() + 'resources/images/stroke-order/' + opt.kana + '-chart.webp' : 'https://app.kanjialive.com/' + kanji) + '" target="_blank"><i class="fa">&#xf08e;</i>' + (opt.kana ? '<span class="en">View ' + opt.kana + ' chart</span><span class="ja">' + (opt.kana == 'hiragana' ? 'ひらがな' : 'カタカナ') + 'のチャートを見る</span>' : '<span class="en">View on Kanji Alive</span><span class="ja">Kanji Aliveで見る</span>') + '</a>',
+          supLink = '<a class="button" href="' + (opt.kana ? getPaths() + 'resources/images/stroke-order/' + opt.kana + '-chart.webp' : 'https://app.kanjialive.com/' + kanji + '?utm_source=kantan_japanese') + '" target="_blank"><i class="fa">&#xf08e;</i>' + (opt.kana ? '<span class="en">View ' + opt.kana + ' chart</span><span class="ja">' + (opt.kana == 'hiragana' ? 'ひらがな' : 'カタカナ') + 'のチャートを見る</span>' : '<span class="en">View on Kanji Alive</span><span class="ja">Kanji Aliveで見る</span>') + '</a>',
           size = opt.animOnly ? 300 : 150;
           
       KantanModal.open({

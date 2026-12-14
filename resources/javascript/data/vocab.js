@@ -199,7 +199,7 @@ Kantan.viewVocabTags = function () {
   }
   list += 
     '<tr><td class="tag-cell"><span class="def-tag purple">Kana</span></td><td class="tag-desc-cell">Words with this tag are usually written entirely in hiragana or katakana rather than kanji.</td></tr>'+
-    '<tr><td class="tag-cell"><span class="def-tag light-blue">N5</span></td><td class="tag-desc-cell">Estimated JLPT Level of a word (from <a href="https://www.tanos.co.uk/jlpt/" target="_blank">JLPT Resources</a>). JLPT level ranges from N5 (easiest) to N1 (hardest).</td></tr>'+
+    '<tr><td class="tag-cell"><span class="def-tag light-blue">N5</span></td><td class="tag-desc-cell">Estimated JLPT Level of a word (from <a href="https://www.tanos.co.uk/jlpt/?utm_source=kantan_japanese" target="_blank">JLPT Resources</a>). JLPT level ranges from N5 (easiest) to N1 (hardest).</td></tr>'+
     '<tr><td class="tag-cell"><span class="def-tag orange">Genki</span></td><td class="tag-desc-cell">Word that appears in the Genki textbook series.</td></tr>'+
     '<tr><td class="tag-cell"><span class="def-tag light-blue">Tobira-B</span></td><td class="tag-desc-cell">Word that appears in the Tobira Beginning Japanese textbook series.</td></tr>'+
     '<tr><td class="tag-cell"><span class="def-tag blue">Tobira-I</span></td><td class="tag-desc-cell">Word that appears in the Tobira Intermediate textbook series.</td></tr>'+

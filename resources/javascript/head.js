@@ -459,7 +459,7 @@
         
           '<div class="setting">'+
             '<span class="label">'+
-              '<span class="en">Custom CSS:</span><span class="ja">カスタムCSS：</span><br><a href="https://www.w3schools.com/css/css_intro.asp" target="_blank" style="font-weight:normal;"><span><span class="en">What is CSS?</span><span class="ja">CSSって何？</span></span></a>'+
+              '<span class="en">Custom CSS:</span><span class="ja">カスタムCSS：</span><br><a href="https://www.w3schools.com/css/css_intro.asp?utm_source=kantan_japanese" target="_blank" style="font-weight:normal;"><span><span class="en">What is CSS?</span><span class="ja">CSSって何？</span></span></a>'+
             '</span>'+
             '<textarea id="page-custom-css" oninput="KantanSettings.updateCustomCSS(this, true);">' + KN_CustomCSS + '</textarea>'+
             '<div class="desc"><span class="en">Use your own CSS to customize the design of the site to your liking.</span><span class="ja">自分のCSSが使えます。</span></div>'+
@@ -525,7 +525,7 @@
               '<span class="en">Spaced Repetition System:</span><span class="ja">間隔反復：</span>'+
             '</span>'+
             '<button id="settings-srs" class="button' + (KN_SRS == 'true' ? '' : ' opt-off') + '" onclick="KantanSettings.updateSRS(this);">' + (KN_SRS == 'true' ? 'ON' : 'OFF') + '</button>'+
-            '<div class="desc"><span class="en">Enable or disable the Spaced Repetition review system for exercises. <a href="https://en.wikipedia.org/wiki/Spaced_repetition" target="_blank">What is SRS?</a></span><span class="ja">練習の間隔反復がトグルできます。<a href="https://ja.wikipedia.org/wiki/%E9%96%93%E9%9A%94%E5%8F%8D%E5%BE%A9" target="_blank">間隔反復って何？</a></span></div>'+
+            '<div class="desc"><span class="en">Enable or disable the Spaced Repetition review system for exercises. <a href="https://en.wikipedia.org/wiki/Spaced_repetition?utm_source=kantan_japanese" target="_blank">What is SRS?</a></span><span class="ja">練習の間隔反復がトグルできます。<a href="https://ja.wikipedia.org/wiki/%E9%96%93%E9%9A%94%E5%8F%8D%E5%BE%A9?utm_source=kantan_japanese" target="_blank">間隔反復って何？</a></span></div>'+
           '</div>'+
         
           '<div class="setting">'+
