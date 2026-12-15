@@ -7418,7 +7418,7 @@
                   ];
 
                   if (example_words == '1') {
-                    dataset.push({ value: Kantan.parse.exampleWords(kanji.example_words, 'plain'), metadata: { style: contentLeftJP.id } });
+                    dataset.push({ value: Kantan.parse.exampleWords(kanji.example_words, { type : 'plain' }), metadata: { style: contentLeftJP.id } });
                   }
 
                   // add lesson number if the sheet is for all lessons

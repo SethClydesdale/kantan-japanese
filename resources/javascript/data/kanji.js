@@ -87,12 +87,14 @@ Kantan.kanjiQuizlet = function (kanji, type, settings) {
 
 
 // parses example words as an HTML string for use in exercises and more
-Kantan.parse.exampleWords = function (examples, type) {
+Kantan.parse.exampleWords = function (examples, settings) {
+  settings = settings || {};
+  
   if (examples) {
     var i = 0, j = examples.length, str = '', word, meaning, k;
     
     // plain string
-    if (type == 'plain') {
+    if (settings.type == 'plain') {
       for (; i < j; i++) {
         for (k in examples[i]) {
           word = k.split('|');
@@ -107,7 +109,7 @@ Kantan.parse.exampleWords = function (examples, type) {
       for (str = '<ul class="example-words">'; i < j; i++) {
         for (k in examples[i]) {
           word = k.split('|');
-          str += '<li>' + (word[1] ? '<ruby>' + word[0] + '<rt>' + word[1] + '</rt></ruby>' : word[0]) + ' ' + examples[i][k] + '</li>';
+          str += '<li>' + (word[1] ? '<ruby>' + word[0] + '<rt>' + (settings.romaji && word[2] ? '<ruby>' : '') + word[1] + (settings.romaji && word[2] ? '<rt class="romaji">' + word[2] + '</rt></ruby>' : '') + '</rt></ruby>' : word[0]) + ' ' + examples[i][k] + '</li>';
         }
       }
 
@@ -137,8 +139,16 @@ Kantan.parse.kanjiList = function (settings) {
         .replace('{MEANING}', '<div class="kanji-list-meaning label-value"><span class="label">Meaning:</span><span class="value">' + kanji.meaning + '</span></div>')
         .replace('{READING}', 
           '<div class="kanji-list-reading label-value">'+
-            (kanji.onyomi ? '<span class="label">Onyomi:</span><span class="value">' + kanji.onyomi + '</span><br>' : '')+
-            (kanji.kunyomi ? '<span class="label">Kunyomi:</span><span class="value">' + kanji.kunyomi + '</span>' : '')+
+            (kanji.onyomi ? '<span class="label">Onyomi:</span><span class="value">'+
+              (settings.romaji && kanji.romaji ? '<ruby>' : '')+
+              kanji.onyomi+
+              (settings.romaji && kanji.romaji ? '<rt class="romaji">' + kanji.romaji.on + '</rt></ruby>' : '')+
+            '</span><br>' : '')+
+            (kanji.kunyomi && kanji.romaji ? '<span class="label">Kunyomi:</span><span class="value">'+
+              (settings.romaji ? '<ruby>' : '')+
+              kanji.kunyomi+
+              (settings.romaji && kanji.romaji ? '<rt class="romaji">' + kanji.romaji.kun + '</rt></ruby>' : '')+
+            '</span>' : '')+
           '</div>'
         )
         .replace('{STROKE_COUNT}', '<div class="kanji-list-stroke-count label-value"><span class="label">Strokes:</span><span class="value">' + kanji.strokes + '</span></div>')
@@ -148,7 +158,7 @@ Kantan.parse.kanjiList = function (settings) {
             '<img src="' + getPaths() + 'resources/images/stroke-order/img/' + kanji.order + '.webp">'+
           '</div>'
         )
-        .replace('{EXAMPLE_WORDS}', Kantan.parse.exampleWords(kanji.example_words).replace('example-words', 'example-words clear') + '<hr>');
+        .replace('{EXAMPLE_WORDS}', Kantan.parse.exampleWords(kanji.example_words, settings.romaji ? { romaji : true } : {}).replace('example-words', 'example-words clear') + '<hr>');
     }
   }
 };
@@ -207,13 +217,17 @@ Kantan.kanji = {
     meaning : 'one',
     onyomi : 'イチ、イッ',
     kunyomi : 'ひと',
+    romaji : {
+      on : 'ichi、i-',
+      kun : 'hito'
+    },
     strokes : 1,
     grade : 1,
     order : '0001',
     example_words : [
-      {'一月|いちがつ' : "January"},
-      {'一分|いっぷん' : "one minute"},
-      {'一人|ひとり' : "one person; alone"}
+      {'一月|いちがつ|ichigatsu' : "January"},
+      {'一分|いっぷん|ippun' : "one minute"},
+      {'一人|ひとり|hitori' : "one person; alone"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -224,12 +238,16 @@ Kantan.kanji = {
     meaning : 'two',
     onyomi : 'ニ',
     kunyomi : 'ふた',
+    romaji : {
+      on : 'ni',
+      kun : 'futa'
+    },
     strokes : 2,
     grade : 1,
     order : '0002',
     example_words : [
-      {'二月|にがつ' : "February"},
-      {'二人|ふたり' : "two people; couple"}
+      {'二月|にがつ|nigatsu' : "February"},
+      {'二人|ふたり|futari' : "two people; couple"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -240,13 +258,17 @@ Kantan.kanji = {
     meaning : 'three',
     onyomi : 'サン',
     kunyomi : 'み、みっ',
+    romaji : {
+      on : 'san',
+      kun : 'mi、mi-'
+    },
     strokes : 3,
     grade : 1,
     order : '0003',
     example_words : [
-      {'三月|さんがつ' : "March"},
-      {'三日|みっか' : "third day of the month"},
-      {'三十日|みそか' : "last day of the month"}
+      {'三月|さんがつ|sangatsu' : "March"},
+      {'三日|みっか|mikka' : "third day of the month"},
+      {'三十日|みそか|misoka' : "last day of the month"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -257,14 +279,18 @@ Kantan.kanji = {
     meaning : 'four',
     onyomi : 'シ',
     kunyomi : 'よ、よっ、よん',
+    romaji : {
+      on : 'shi',
+      kun : 'yo、yo-、yon'
+    },
     strokes : 5,
     grade : 1,
     order : '0004',
     example_words : [
-      {'四月|しがつ' : "April"},
-      {'四時|よじ' : "four o'clock"},
-      {'四日|よっか' : "fourth day of the month"},
-      {'四十|よんじゅう' : "forty"}
+      {'四月|しがつ|shigatsu' : "April"},
+      {'四時|よじ|yoji' : "four o'clock"},
+      {'四日|よっか|yokka' : "fourth day of the month"},
+      {'四十|よんじゅう|yonjuu' : "forty"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -275,12 +301,16 @@ Kantan.kanji = {
     meaning : 'five',
     onyomi : 'ゴ',
     kunyomi : 'いつ',
+    romaji : {
+      on : 'go',
+      kun : 'itsu'
+    },
     strokes : 4,
     grade : 1,
     order : '0005',
     example_words : [
-      {'五月|ごがつ' : "May"},
-      {'五日|いつか' : "fifth day of the month"}
+      {'五月|ごがつ|gogatsu' : "May"},
+      {'五日|いつか|itsuka' : "fifth day of the month"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -291,14 +321,18 @@ Kantan.kanji = {
     meaning : 'six',
     onyomi : 'ロク、ロッ',
     kunyomi : 'む、むっ、むい',
+    romaji : {
+      on : 'roku, ro-',
+      kun : 'mu、mu-、mui'
+    },
     strokes : 4,
     grade : 1,
     order : '0006',
     example_words : [
-      {'六月|ろくがつ' : "June"},
-      {'六百|ろっぴゃく' : "six hundred"},
-      {'六日|むいか' : "sixth day of the month"},
-      {'六つ|むっつ' : "six"}
+      {'六月|ろくがつ|rokugatsu' : "June"},
+      {'六百|ろっぴゃく|roppyaku' : "six hundred"},
+      {'六日|むいか|muika' : "sixth day of the month"},
+      {'六つ|むっつ|muttsu' : "six"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -309,13 +343,17 @@ Kantan.kanji = {
     meaning : 'seven',
     onyomi : 'シチ',
     kunyomi : 'なな、なの',
+    romaji : {
+      on : 'shichi',
+      kun : 'nana、nano'
+    },
     strokes : 2,
     grade : 1,
     order : '0007',
     example_words : [
-      {'七月|しちがつ' : "July"},
-      {'七日|なのか' : "seventh day of the month"},
-      {'七歳|ななさい' : "seven years old"}
+      {'七月|しちがつ|shichigatsu' : "July"},
+      {'七日|なのか|nanoka' : "seventh day of the month"},
+      {'七歳|ななさい|nanasai' : "seven years old"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -326,15 +364,19 @@ Kantan.kanji = {
     meaning : 'eight',
     onyomi : 'ハチ、ハッ',
     kunyomi : 'や、やっ、よう',
+    romaji : {
+      on : 'hachi、ha-',
+      kun : 'ya、ya-、you'
+    },
     strokes : 2,
     grade : 1,
     order : '0008',
     example_words : [
-      {'八月|はちがつ' : "August"},
-      {'八百|はっぴゃく' : "eight hundred; many"},
-      {'八百屋|やおや' : "greengrocer; shop of many (fruits and vegetables)"},
-      {'八つ|やっつ' : "eight"},
-      {'八日|ようか' : "eight day of the month"},
+      {'八月|はちがつ|hachigatsu' : "August"},
+      {'八百|はっぴゃく|happyaku' : "eight hundred; many"},
+      {'八百屋|やおや|yaoya' : "greengrocer; shop of many (fruits and vegetables)"},
+      {'八つ|やっつ|yattsu' : "eight"},
+      {'八日|ようか|youka' : "eight day of the month"},
     ],
     lesson : 0,
     jlpt : 5,
@@ -345,13 +387,17 @@ Kantan.kanji = {
     meaning : 'nine',
     onyomi : 'キュウ、ク',
     kunyomi : 'ここの',
+    romaji : {
+      on : 'kyuu、ku',
+      kun : 'kokono'
+    },
     strokes : 2,
     grade : 1,
     order : '0009',
     example_words : [
-      {'九月|くがつ' : "September"},
-      {'十九|じゅうきゅう' : "nineteen"},
-      {'九日|ここのか' : "ninth day of the month"}
+      {'九月|くがつ|kugatsu' : "September"},
+      {'十九|じゅうきゅう|juukyuu' : "nineteen"},
+      {'九日|ここのか|kokonoka' : "ninth day of the month"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -362,14 +408,18 @@ Kantan.kanji = {
     meaning : 'ten',
     onyomi : 'ジュウ、ジュッ、ジッ',
     kunyomi : 'とお、と',
+    romaji : {
+      on : 'juu、ju-、ji-',
+      kun : 'too、to'
+    },
     strokes : 2,
     grade : 1,
     order : '0010',
     example_words : [
-      {'十月|じゅうがつ' : "October"},
-      {'十か月|じゅっかげつ' : "ten months"},
-      {'十回|じっかい' : "ten times"},
-      {'十日|とおか' : "tenth day of the month"}
+      {'十月|じゅうがつ|juugatsu' : "October"},
+      {'十か月|じゅっかげつ|jukkagetsu' : "ten months"},
+      {'十回|じっかい|jikkai' : "ten times"},
+      {'十日|とおか|tooka' : "tenth day of the month"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -379,13 +429,16 @@ Kantan.kanji = {
   '百' : {
     meaning : 'hundred',
     onyomi : 'ヒャク、ビャク、ピャク',
+    romaji : {
+      on : 'hyaku、byaku、pyaku'
+    },
     strokes : 6,
     grade : 1,
     order : '0011',
     example_words : [
-      {'百倍|ひゃくばい' : "hundredfold; hundred times"},
-      {'三百|さんびゃく' : "three hundred"},
-      {'六百|ろっぴゃく' : "six hundred"}
+      {'百倍|ひゃくばい|hyakubai' : "hundredfold; hundred times"},
+      {'三百|さんびゃく|sanbyaku' : "three hundred"},
+      {'六百|ろっぴゃく|roppyaku' : "six hundred"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -396,13 +449,17 @@ Kantan.kanji = {
     meaning : 'thousand',
     onyomi : 'セン、ゼン',
     kunyomi : 'ち',
+    romaji : {
+      on : 'sen、zen',
+      kun : 'chi'
+    },
     strokes : 3,
     grade : 1,
     order : '0012',
     example_words : [
-      {'百千|ひゃくせん' : "hundreds and thousands; a large number"},
-      {'三千|さんぜん' : "three thousand"},
-      {'千切れる|ちぎれる' : "to be torn to (thousands of) pieces"}
+      {'百千|ひゃくせん|hyakusen' : "hundreds and thousands; a large number"},
+      {'三千|さんぜん|sanzen' : "three thousand"},
+      {'千切れる|ちぎれる|chigireru' : "to be torn to (thousands of) pieces"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -413,13 +470,17 @@ Kantan.kanji = {
     meaning : 'ten thousand',
     onyomi : 'マン、バン',
     kunyomi : 'よろず',
+    romaji : {
+      on : 'man、ban',
+      kun : 'yorozu'
+    },
     strokes : 3,
     grade : 2,
     order : '0013',
     example_words : [
-      {'一万円|いちまんえん' : "ten thousand yen"},
-      {'万歳|ばんざい' : "banzai (celebratory cheer); eternal life (and prosperity)"},
-      {'八百万|やおよろず' : "many things"}
+      {'一万円|いちまんえん|ichiman en' : "ten thousand yen"},
+      {'万歳|ばんざい|banzai' : "banzai (celebratory cheer); eternal life (and prosperity)"},
+      {'八百万|やおよろず|yaoyorozu' : "many things"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -430,13 +491,17 @@ Kantan.kanji = {
     meaning : 'yen; circle; round',
     onyomi : 'エン',
     kunyomi : 'まる、まど',
+    romaji : {
+      on : 'en',
+      kun : 'maru、mado'
+    },
     strokes : 4,
     grade : 1,
     order : '0014',
     example_words : [
-      {'千円|せんえん' : "one thousand yen"},
-      {'円い|まるい' : "round"},
-      {'円居|まどい' : "happy circle (of people)"}
+      {'千円|せんえん|sen en' : "one thousand yen"},
+      {'円い|まるい|marui' : "round"},
+      {'円居|まどい|madoi' : "happy circle (of people)"}
     ],
     lesson : 0,
     jlpt : 5,
@@ -447,13 +512,17 @@ Kantan.kanji = {
     meaning : 'time; hour',
     onyomi : 'ジ',
     kunyomi : 'とき、-どき',
+    romaji : {
+      on : 'ji',
+      kun : 'toki、-doki'
+    },
     strokes : 10,
     grade : 2,
     order : '0015',
     example_words : [
-      {'時間|じかん' : "time; hour"},
-      {'時|とき' : "time; hour; moment"},
-      {'時々|ときどき' : "sometimes"}
+      {'時間|じかん|jikan' : "time; hour"},
+      {'時|とき|toki' : "time; hour; moment"},
+      {'時々|ときどき|tokidoki' : "sometimes"}
     ],
     lesson : 0,
     jlpt : 5,

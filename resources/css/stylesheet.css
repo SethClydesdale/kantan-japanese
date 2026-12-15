@@ -1522,7 +1522,7 @@ a#fork-me:hover, a#fork-me:focus {
 
 /* content */
 #content {
-  max-width:1200px;
+  max-width:1260px; /* the 60 offsets the padding that negates 60 from the width because of box-sizing */
   width:100%;
   padding:30px;
   margin:0 auto;
