@@ -422,7 +422,10 @@
 
           } else {
             results.parentNode.querySelector('.group-selectors').style.visibility = 'hidden';
-            results.innerHTML = value ? '<li><span class="en">No results found for "' + value + '".</span><span class="ja">「' + value + '」が見つかりませんでした。</span></li>' : '';
+            results.innerHTML = value ? '<li style="padding:6px;" class="center">'+
+              '<img class="kanny-lesson-placeholder" src="' + getPaths() + 'resources/images/kanny/kanny_guilty.webp" style="max-height:250px;"><br>'+
+              '<div class="dialogue">Sorry! Kan-tan couldn\'t find anything matching "' + value + '"...</div>'+
+            '</li>' : '';
           }
 
           hitsCounter.innerHTML = hits ? '(' + hits + ') ' : '';

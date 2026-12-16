@@ -73,7 +73,10 @@
             QuickSearcher.results.appendChild(frag);
 
           } else {
-            QuickSearcher.results.innerHTML = value ? '<li style="padding:6px;"><span class="en">No results found for "' + value + '".</span><span class="ja">「' + value + '」が見つかりませんでした。</span></li>' : '';
+            QuickSearcher.results.innerHTML = value ? '<li style="padding:6px;" class="center">'+
+              '<img class="kanny-lesson-placeholder" src="' + getPaths() + 'resources/images/kanny/kanny_guilty.webp" style="max-height:250px;"><br>'+
+              '<div class="dialogue">Sorry! Kan-tan couldn\'t find anything matching "' + value + '"...</div>'+
+            '</li>' : '';
           }
 
           // update the hits counter and add a button to copy the search link

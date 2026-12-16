@@ -1758,7 +1758,7 @@ h1:hover .anchor-icon, h2:hover .anchor-icon, h3:hover .anchor-icon, h4:hover .a
   margin-top:1em;
 }
 
-#quick-search-results, .random-exercise-list {
+#quick-search-results, .random-exercise-list, .dict-search-results {
   background:#FFF;
   border:2px solid #CCC;
   border-radius:10px;
@@ -1770,7 +1770,7 @@ h1:hover .anchor-icon, h2:hover .anchor-icon, h3:hover .anchor-icon, h4:hover .a
 }
 
 #quick-search-results:not(:empty), .random-exercise-list {
-  height:300px;
+  height:400px;
   padding:0;
   overflow-y:auto;
   overflow-x:hidden;
@@ -5091,14 +5091,18 @@ input:checked + .kantan_pseudo_checkbox:hover {
 }
 
 .dict-search-results { 
-  border:1px solid #CCC;
   margin:0;
 }
 
-.dict-search-results:empty { border-color:transparent; }
+.dict-search-results:empty {
+  background:none;
+  border-color:transparent;
+  padding:0;
+}
+
 .dict-search-results:not(:empty) {
-  height:250px;
-  padding:3px;
+  height:400px;
+  padding:3px 6px;
   overflow:auto;
   position:relative;
 }
@@ -7177,7 +7181,7 @@ i#kantan-chat-help:hover {
 }
 
 ::-webkit-scrollbar-track { background:#DDD; }
-#quick-search-results::-webkit-scrollbar-track, .random-exercise-list::-webkit-scrollbar-track, .columns-3-in.kanji-data::-webkit-scrollbar-track {
+#quick-search-results::-webkit-scrollbar-track, .random-exercise-list::-webkit-scrollbar-track, .columns-3-in.kanji-data::-webkit-scrollbar-track, .dict-search-results::-webkit-scrollbar-track {
   border-radius:0px 8px 8px 0px;
 }
 textarea::-webkit-scrollbar-track {
