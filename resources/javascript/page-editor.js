@@ -34,7 +34,7 @@ var EDITOR_BASE_BUTTONS = [ // these buttons are primarily unstyled HTML element
   { label: '<h4> 2', insert: ['<h4 class="sub-title-color"><span class="num">1</span>', '</h4>'] },
   { label: '<a>', insert: ['<a href="">', '</a>'], tooltip : 'CTRL+ALT+A' },
   { label: '<a> (lesson)', insert: ['<a href="../../../lessons/lesson-0/">', '</a>'] },
-  { label: '<img>', insert: ['<img class="lightbox" src="','" width="" data-source="">'], tooltip : 'CTRL+ALT+I' },
+  { label: '<img>', insert: ['<img class="lightbox" src="../../../resources/images/articles/','" width="" data-source="">'], tooltip : 'CTRL+ALT+I' },
   { label: '<hr>', insert: '<hr>' },
   { label: '<table>', insert: ['<table class="table">\n  <tr class="table-head">\n    <td>', '</td>\n    <td></td>\n    <td></td>\n  </tr>\n  <tr>\n    <td></td>\n    <td></td>\n    <td></td>\n  </tr>\n</table>'] },
   { label: '<ol>', insert: ['<ol>\n  <li>', '</li>\n</ol>'] },
