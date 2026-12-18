@@ -14,10 +14,10 @@
     <meta name="language" content="en">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta property="og:site_name" content="sethclydesdale.github.io">
-    <meta property="og:url" content="https://sethclydesdale.github.io/kantan-japanese/contribute/articles/">
+    <meta property="og:site_name" content="kantanjapanese.org">
+    <meta property="og:url" content="https://kantanjapanese.org/contribute/articles/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://sethclydesdale.github.io/kantan-japanese/resources/images/kantan-thumb.webp">
+    <meta property="og:image" content="https://kantanjapanese.org/resources/images/kantan-thumb.webp">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:creator" content="@KantanJapanese">
 
@@ -338,7 +338,7 @@
           <ol>
             <li>Edit the <code>index.html</code> file for your article and replace <code>{PATH_TO_PAGE}</code> with the path that your article resides in, such as <code>lessons/lesson-0/article-10/</code>, for example.</li>
             <li>Update <code>lesson-list.js</code> with a link to the article. For example, if it goes in Lesson 0, add an entry for it to lesson 0, such as <code>'lesson-0/article-10|ARTICLE TITLE',</code>. The syntax for a link in this file is pretty straightforward: <code>'PATH_TO_ARTICLE|ARTICLE_TITLE'</code>.</li>
-            <li>Update <code>sitemap.xml</code> with the article link. Find the lesson it belongs to and include it where it would fit. The syntax for this is simple: <code>&lt;url&gt;&lt;loc&gt;https://sethclydesdale.github.io/kantan-japanese/lessons/lesson-0/article-10/&lt;/loc&gt;&lt;/url&gt;</code>, just copy the link to the article and paste it between the tags.</li>
+            <li>Update <code>sitemap.xml</code> with the article link. Find the lesson it belongs to and include it where it would fit. The syntax for this is simple: <code>&lt;url&gt;&lt;loc&gt;https://kantanjapanese.org/lessons/lesson-0/article-10/&lt;/loc&gt;&lt;/url&gt;</code>, just copy the link to the article and paste it between the tags.</li>
             <li>Update the <code>index.html</code> in the root of <code>/lessons/</code> with a link to the article. Again, find the lesson and where your article fits and add a link for it. The syntax is your usual HTML anchor links and list elements: <code>&lt;li&gt;&lt;a href="lesson-0/article-10/"&gt;ARTICLE_TITLE&lt;/a&gt;&lt;/li&gt;</code>.</li>
             <li><b>[Optional]</b> Test your changes. See the <a href="#testing">testing section</a> if you want to test your changes. Mainly, you're just downloading your fork of the repository to test offline. Open the homepage/etc. and see if your links are all working properly.</li>
           </ol>

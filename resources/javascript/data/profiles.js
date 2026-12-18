@@ -47,7 +47,7 @@ Kantan.profiles = {
     about : 'Kan-tan, also known as "Kanny," is the mascot for Kantan Japanese. She\'s a positive, outgoing, girl with a sweet tooth who\'s always looking out for her classmates. She firmly believes that you should never give up, and that a smile (or candy) can make anyone\'s day brighter.',
     avatar : 'kan-tan.webp',
     social : [
-      'https://sethclydesdale.github.io/kantan-japanese/',
+      'https://kantanjapanese.org/',
       'https://x.com/KantanJapanese',
       'https://reddit.com/r/KantanJapanese'
     ]
