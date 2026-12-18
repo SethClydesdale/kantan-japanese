@@ -3,7 +3,7 @@
 
 Kantan Japanese is a free website/app designed to make learning and practicing the Japanese language easy and fun! It can be used online or offline via the links below!
 
-**Online Version:** https://sethclydesdale.github.io/kantan-japanese/
+**Online Version:** https://kantanjapanese.org/
 
 **Offline Version:** [download](https://github.com/SethClydesdale/kantan-japanese/archive/refs/heads/main.zip)
 
@@ -67,7 +67,7 @@ The following shortcuts can only be used in multiple choice exercises to quickly
 
 
 ### Suggestions, Feedback, Bug Reports
-If you have any suggestions, feedback, questions, or bugs to report, feel free to [open a new issue](https://github.com/SethClydesdale/kantan-japanese/issues) in this repository. For alternative contact methods and detailed reporting information, please see the [contact page](https://sethclydesdale.github.io/kantan-japanese/contact/) for Kantan Japanese.
+If you have any suggestions, feedback, questions, or bugs to report, feel free to [open a new issue](https://github.com/SethClydesdale/kantan-japanese/issues) in this repository. For alternative contact methods and detailed reporting information, please see the [contact page](https://kantanjapanese.org/contact/) for Kantan Japanese.
 
 
 ### Special Thanks
@@ -100,10 +100,10 @@ This project wouldn't be possible without the following individuals and resource
 - [Genanki.js](https://github.com/krmanik/genanki-js) for the JavaScript implementation of [Genanki](https://github.com/kerrickstaley/genanki) that lets us generate our Anki decks in the browser.
 - [Excel-Builder-Vanilla](https://github.com/ghiscoding/excel-builder-vanilla) for making it possible to export our vocabulary lists as excel spreadsheets.
 - [sql.js](https://github.com/sql-js/sql.js), [FileSaver.js](https://github.com/eligrey/FileSaver.js), [fflate](https://github.com/101arrowz/fflate), and [JSZip](https://github.com/Stuk/jszip) for making it possible to create and save files, such as our Anki decks and spreadsheets.
-- [CodeMirror](https://github.com/codemirror/dev) for the rich editor used in our [Article Editor](https://sethclydesdale.github.io/kantan-japanese/lessons/tools/article-editor/).
+- [CodeMirror](https://github.com/codemirror/dev) for the rich editor used in our [Article Editor](https://kantanjapanese.org/lessons/tools/article-editor/).
 - Everyone who helped support or contribute to this project, whether it was on GitHub or outside of it.
 - And **you**, for checking out our project ♥
 
 
 ### Donate
-If you found this project helpful and would like to donate, please see the [donate page](https://sethclydesdale.github.io/kantan-japanese/donate/) for ways to support my work.
+If you found this project helpful and would like to donate, please see the [donate page](https://kantanjapanese.org/donate/) for ways to support my work.
