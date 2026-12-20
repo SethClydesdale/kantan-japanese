@@ -3,7 +3,7 @@
 
 Kantan Japanese is a free website/app designed to make learning and practicing the Japanese language easy and fun! It can be used online or offline via the links below!
 
-**Online Version:** https://kantanjapanese.org/
+**Online Version:** [KantanJapanese.org](https://kantanjapanese.org/)
 
 **Offline Version:** [download](https://github.com/SethClydesdale/kantan-japanese/archive/refs/heads/main.zip)
 

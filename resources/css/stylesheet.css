@@ -7567,7 +7567,7 @@ body::-webkit-scrollbar-button:single-button:horizontal:increment { background-p
     margin:0;
   }
   
-  .columns-3-in.kanji-data > div {
+  .kanji-dic .columns-3-in.kanji-data > div {
     text-align:left;
   }
   
