@@ -557,10 +557,12 @@ input.full-width {
 .t-bold { font-weight:bold; }
 
 /* size */
-.t-25 { font-size:25px; }
-.t-50 { font-size:50px; }
-.t-75 { font-size:75px; }
-.t-100 { font-size:100px; }
+.t-20 { font-size:20px !important; }
+.t-25 { font-size:25px !important; }
+.t-40 { font-size:40px !important; }
+.t-50 { font-size:50px !important; }
+.t-75 { font-size:75px !important; }
+.t-100 { font-size:100px !important; }
 
 /* margin */
 .nomargin { margin:0 !important; }
@@ -1561,7 +1563,20 @@ a#fork-me:hover, a#fork-me:focus {
   padding:6px;
 }
 
-#main-title.content-title { margin-bottom:30px; }
+#main-title.content-title {
+  margin-bottom:30px;
+}
+
+.title-label {
+  font-size:16px;
+  background:#28B;
+  border:2px solid #17A;
+  border-radius:6px;
+  display:inline-block;
+  padding:3px 6px;
+  margin-left:6px;
+  vertical-align:4px;
+}
 
 .todo-list {
   color:#333;
@@ -2781,6 +2796,43 @@ body.review-mode #answer-list-container, body.quiz-over #answer-list-container {
   margin-right:0;
 }
 
+/* view on index link for the exercise list */
+#exercise-list .sub-lesson-title {
+  position:relative;
+  padding-right:40px;
+}
+
+#exercise-list .sub-lesson-title a {
+  color:#FFF;
+  background:#17A;
+  border:2px solid #069;
+  border-radius:6px;
+  width:auto;
+  height:auto;
+  display:inline-block;
+  padding:3px 6px;
+  margin:0;
+  position:absolute;
+  top:4px;
+  right:5px;
+}
+
+#exercise-list .sub-lesson-title a:after, #exercise-list .sub-lesson-title a:before {
+  display:none;
+}
+
+#exercise-list .sub-lesson-title a:hover, #exercise-list .sub-lesson-title a:focus {
+  color:#FFF;
+  background:#069;
+  border-color:#058;
+}
+
+#exercise-list .sub-lesson-title a:active {
+  color:#FFF;
+  background-color:#85E;
+  border-color:#74D;
+}
+
 /* list and links */
 #exercise-list ul {
   border-bottom:2px solid #CCC;
@@ -3223,6 +3275,7 @@ input.writing-zone-input:focus { border-color:#39C; }
   height:40px;
   width:50%;
   border-radius:5px 0px 0px 5px;
+  box-sizing:border-box;
 }
 
 /* button style for the written vocab */
@@ -3481,6 +3534,10 @@ ul.example-words li:before {
   text-align:right;
   width:100px;
   margin-right:5px;
+}
+
+.multi-vocab-sentence-en.kanji-info div {
+  text-align:left;
 }
 
 .multi-vocab {

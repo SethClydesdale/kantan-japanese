@@ -26,11 +26,17 @@ Kantan.sponsors = [
     name : 'themach00',
     avatar : 'michael-m.webp',
     github : 'themach00',
-    note : 'For his very generous donation that helped kickstart this project.',
+    note : 'For his very generous one-time donation that helped kickstart this project.',
     tier : 'diamond'
   },
   
   // Individual & Past Sponsors (more recent first)
+  {
+    name : 'Chris',
+    avatar : 'anon3.webp',
+    kofi : 'eaf3c0c4-9bde-4859-a4a8-76e4d31031b6'
+  },
+  
   {
     name : 'Thanks',
     avatar : 'anon2.webp',
@@ -308,14 +314,27 @@ Kantan.sponsors = [
           silver : '',
           bronze : '',
           std : ''
-        };
+        },
+        lin, avatar;
     
     // build HTML for each sponsor
     for (; i < j; i++) {
+      link = Kantan.sponsors[i].kofi ? 'https://ko-fi.com/home/coffeeshop?txid=' + Kantan.sponsors[i].kofi : Kantan.sponsors[i].github ? 'https://github.com/' + Kantan.sponsors[i].github : '#';
+      avatar = getPaths() + 'resources/images/avatars/' + Kantan.sponsors[i].avatar;
+      
       str[Kantan.sponsors[i].tier ? Kantan.sponsors[i].tier : 'std'] +=
-        '<a href="' + (Kantan.sponsors[i].kofi ? 'https://ko-fi.com/home/coffeeshop?txid=' + Kantan.sponsors[i].kofi : Kantan.sponsors[i].github ? 'https://github.com/' + Kantan.sponsors[i].github : '#') + '" class="mini-profile" target="_blank" ' + (Kantan.sponsors[i].note ? 'title="' + Kantan.sponsors[i].note + '"' : '') + '>'+
+        // diamond sponsor profile
+        Kantan.sponsors[i].tier == 'diamond' ?
+          '<div class="small-profile">'+
+            '<div class="profile-avatar"><img src="' + avatar + '"></div>'+
+            '<div class="profile-name"><a href="' + link + '" target="_blank">' + Kantan.sponsors[i].name + '</a></div>'+
+            '<div class="profile-note">' + (Kantan.sponsors[i].note || '') + '</div>'+
+          '</div>'
+        :
+        // regular profile display
+        '<a href="' + link + '" class="mini-profile" target="_blank" ' + (Kantan.sponsors[i].note ? 'title="' + Kantan.sponsors[i].note + '"' : '') + '>'+
           '<span class="mini-profile-inner">'+
-            '<span class="mini-avatar"><img src="' + getPaths() + 'resources/images/avatars/' + Kantan.sponsors[i].avatar + '"></span>'+
+            '<span class="mini-avatar"><img src="' + avatar + '"></span>'+
             '<span class="mini-name">' + Kantan.sponsors[i].name + '</span>'+
           '</span>'+
         '</a>';

@@ -39,7 +39,7 @@ Kantan.katakanaToHiragana = function (str) {
 /*
   SYNTAX
   
-  Kantan.kanjiQuizlet(['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '百', '千', '万', '円', '時'], 'meanings|readings|stroke', {
+  Kantan.kanjiQuizlet(['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '百', '千', '万', '円', '時'], 'meanings|readings|stroke|vocab', {
     hiraganaOnly : true // converts katakana for onyomi into hiragana
   });
 */
@@ -48,7 +48,7 @@ Kantan.kanjiQuizlet = function (kanji, type, settings) {
   settings = settings || {};
   kanji = kanji || [];
   type = (type || 'meanings').toLowerCase(); 
-  var o = type == 'stroke' ? [] : {}, i = 0, j = kanji.length;
+  var o = type == 'stroke' ? [] : {}, i = 0, j = kanji.length, k, l, word, key, part;
   
   // generate quizlet
   for (; i < j; i++) {
@@ -71,6 +71,20 @@ Kantan.kanjiQuizlet = function (kanji, type, settings) {
             order : Kantan.kanji[kanji[i]].order,
             example_words : Kantan.kanji[kanji[i]].example_words
           });
+          break;
+          
+        case 'vocab':
+          for (k = 0, l = Kantan.kanji[kanji[i]].example_words.length; k < l; k++) {
+            word = Kantan.kanji[kanji[i]].example_words[k];
+            for (key in word) {
+              part = key.split('|'); // splits out romaji on earlier entries
+              o[(part[0] || '') + '|' + (part[1] || '')] = word[key] + '|<div class="multi-vocab-sentence-ja t-40">' + kanji[i] + '</div><div class="multi-vocab-sentence-en kanji-info">'+
+                '<div><span class="label">Meaning:</span>' + Kantan.kanji[kanji[i]].meaning + '</div>'+
+                '<div><span class="label">Onyomi:</span>' + (Kantan.kanji[kanji[i]].onyomi || 'N/A') + '</div>'+
+                '<div><span class="label">Kunyomi:</span>' + (Kantan.kanji[kanji[i]].kunyomi || 'N/A') + '</div>'+
+              '</div>';
+            }
+          }
           break;
 
         default:
@@ -521,7 +535,7 @@ Kantan.kanji = {
     order : '0015',
     example_words : [
       {'時間|じかん|jikan' : "time; hour"},
-      {'時|とき|toki' : "time; hour; moment"},
+      {'時|とき|toki' : "hour; time; moment"},
       {'時々|ときどき|tokidoki' : "sometimes"}
     ],
     lesson : 0,

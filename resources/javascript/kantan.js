@@ -232,6 +232,8 @@
     // scrolling can be delayed by passing a value that evaluates to true (true; 1; '.') to the second param; delay
     // the second param is mostly for script generated content, i.e. the exercises, since there's a small delay before the content is visible
     scrollTo : function (el, delay) {
+      var offset = document.getElementById('read-progress-container') ? 20 : 0;
+      
       // check if el is a selector
       if (typeof el == 'string') {
         el = document.querySelector(el);
@@ -239,8 +241,8 @@
 
       var scroll = function () {
         if (el) {
-          document.body.scrollTop = el.offsetTop - 10;
-          document.documentElement.scrollTop = el.offsetTop - 10;
+          document.body.scrollTop = el.offsetTop - (10 + offset);
+          document.documentElement.scrollTop = el.offsetTop - (10 + offset);
         }
       };
 
@@ -1772,7 +1774,7 @@
           '<div id="exercise-info" class="panel">'+
             '<div id="author-list">' + (o.authors || 'Kan-tan') + '</div>'+
             (
-              (/kana/.test(o.type) || o.kanaType) ? '' : // exclusions for editing
+              (/kana/.test(o.type) || o.kanaType || o.format == 'vocab' && !Kantan.vocab) ? '' : // exclusions for editing
               '<a id="edit-page" class="button icon-only" onclick="Kantan.editExercise(); return false;" title="Edit exercise" href="' + getPaths() + 'lessons/tools/exercise-editor/' + Kantan.local + '"><i class="fa">&#xf040;</i></a>'
             )+
           '</div>'
@@ -4672,6 +4674,7 @@
               tagOpen,
 
               // vars for grouping sub-sections
+              subTitle,
               currentGroup,
               group = '',
               groups = /workbook-\d+/,
@@ -4704,7 +4707,11 @@
             
             // creates a header
             else if (Kantan.exercises[i].charAt(0) == '#') {
-              list += '<li><h4 class="sub-lesson-title">' + Kantan.exercises[i].replace(/^#\s+|^#/g, '') + '</h4></li>';
+              subTitle = Kantan.exercises[i].replace(/^#\s+|^#/g, '').split('|');
+              list += '<li><h4 class="sub-lesson-title">'+
+                subTitle[0]+
+                (subTitle[1] ? '<a href="' + getPaths() + 'lessons/#' + subTitle[1] + '" title="View on lesson index"><i class="fa">&#xf112;</i></a>' : '')+ // index link
+              '</h4></li>';
             }
             
             // creates a link
@@ -5781,11 +5788,11 @@
           if (Kantan.active.exercise && !/[a-z]+-editor/.test(window.location.pathname)) {
             lesson = /^references/.test(Kantan.active.exercise[0]) ? 'reference' : /^tools/.test(Kantan.active.exercise[0]) ? 'tools' : +Kantan.active.exercise[0].replace(/lesson-(\d+).*/, '$1'); // current lesson
 
-            result.insertAdjacentHTML('beforebegin', '<h2 id="main-title" class="content-title">' + (
+            result.insertAdjacentHTML('beforebegin', '<h2 id="main-title" class="content-title">' + Kantan.active.exercise[1] + '<span class="title-label">' + (
               lesson == 'tools' ? 'Tool' :
               lesson == 'reference' ? 'References' :
               'Lesson ' + lesson
-            ) + ' - ' + Kantan.active.exercise[1] + '</h2>');
+            ) + '</span></h2>');
 
           } else {
             result.insertAdjacentHTML('beforebegin', '<h2 id="main-title" class="content-title">' + document.querySelector('TITLE').innerText.replace(/\s\|.*/, '') + '</h2>');
