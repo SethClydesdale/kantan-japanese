@@ -90,8 +90,19 @@
 }
 
 /* text-selection */
-::selection { color:#FFF; background-color:#39C; }
-::-moz-selection { color:#FFF; background-color:#39C; }
+::selection {
+  color:#FFF;
+  background-color:#39C;
+}
+
+header::selection,
+.lesson-section-title::selection,
+.sub-lesson-title::selection, .sub-lesson-title *::selection,
+#quiz-progress-text::selection,
+.content-title::selection, .content-title *::selection {
+  color:#FFF;
+  background-color:#A7F;
+}
 
 /* page language */
 .lang-en .ja, .lang-ja .en {
@@ -629,6 +640,11 @@ input.full-width {
 }
 
 /* tables */
+.table-wrapper {
+  overflow-x:auto;
+  padding:4px;
+}
+
 .table {
   width:100%;  
   border-collapse:collapse;
@@ -2738,6 +2754,12 @@ body.review-mode #answer-list-container, body.quiz-over #answer-list-container {
   overflow-x:hidden;
   height:95%;
   height:calc(100% - 37px);
+}
+
+#lessons-list:after { /* adds margin to the bottom of the list so the last item can scroll into view better */
+  content:"";
+  display:block;
+  margin-bottom:50px;
 }
 
 /* titles */
@@ -7253,7 +7275,7 @@ textarea::-webkit-scrollbar-track {
 }
 
 /* makes the background on the scrollbar transparent (for containers without a border) */
-.contributor-list::-webkit-scrollbar-track, #study-tool-ui::-webkit-scrollbar-track, .announcement::-webkit-scrollbar-track, .small-profile::-webkit-scrollbar-track, #kantan-modal-content::-webkit-scrollbar-track, .stroke-order-container::-webkit-scrollbar-track, #quick-jisho-results::-webkit-scrollbar-track, .CodeMirror-vscrollbar::-webkit-scrollbar-track, #kantan-chat-messages::-webkit-scrollbar-track, #github-updates::-webkit-scrollbar-track {
+.contributor-list::-webkit-scrollbar-track, #study-tool-ui::-webkit-scrollbar-track, .announcement::-webkit-scrollbar-track, .small-profile::-webkit-scrollbar-track, #kantan-modal-content::-webkit-scrollbar-track, .stroke-order-container::-webkit-scrollbar-track, #quick-jisho-results::-webkit-scrollbar-track, .CodeMirror-vscrollbar::-webkit-scrollbar-track, #kantan-chat-messages::-webkit-scrollbar-track, #github-updates::-webkit-scrollbar-track, .table-wrapper::-webkit-scrollbar-track {
   background:transparent;
 }
 

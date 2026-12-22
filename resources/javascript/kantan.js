@@ -1774,7 +1774,7 @@
           '<div id="exercise-info" class="panel">'+
             '<div id="author-list">' + (o.authors || 'Kan-tan') + '</div>'+
             (
-              (/kana/.test(o.type) || o.kanaType || o.format == 'vocab' && !Kantan.vocab) ? '' : // exclusions for editing
+              (/kana/.test(o.type) || o.kanaType) ? '' : // exclusions for editing
               '<a id="edit-page" class="button icon-only" onclick="Kantan.editExercise(); return false;" title="Edit exercise" href="' + getPaths() + 'lessons/tools/exercise-editor/' + Kantan.local + '"><i class="fa">&#xf040;</i></a>'
             )+
           '</div>'
@@ -4710,7 +4710,7 @@
               subTitle = Kantan.exercises[i].replace(/^#\s+|^#/g, '').split('|');
               list += '<li><h4 class="sub-lesson-title">'+
                 subTitle[0]+
-                (subTitle[1] ? '<a href="' + getPaths() + 'lessons/#' + subTitle[1] + '" title="View on lesson index"><i class="fa">&#xf112;</i></a>' : '')+ // index link
+                (subTitle[1] ? '<a href="' + getPaths() + 'lessons/' + Kantan.local + '#' + subTitle[1] + '" title="View on lesson index"><i class="fa">&#xf112;</i></a>' : '')+ // index link
               '</h4></li>';
             }
             
@@ -4878,6 +4878,16 @@
                 '<button class="button icon-only round audio" onclick="Kantan.playAudio(\'audio_' + filename + '\');" title="' + (KN_Lang == 'en' ? 'Play audio' : '音声を聞く') + '"><i class="fa"></i></button>' :
                 '<button class="button icon-only round audio opt-off disabled" title="Sorry, audio is currently unavailable for this entry."><i class="fa"></i></button>';
             }
+          }
+        }
+        
+        // applies a wrapper to tables to prevent overflowing article contents
+        for (var table = document.querySelectorAll('#article-content .table'), i = 0, j = table.length, wrapper; i < j; i++) {
+          if (!/table-wrapper/.test(table[i].parentNode.className)) {
+            wrapper = document.createElement('DIV');
+            wrapper.className = 'table-wrapper';
+            table[i].parentNode.insertBefore(wrapper, table[i]);
+            wrapper.appendChild(table[i]);
           }
         }
       },

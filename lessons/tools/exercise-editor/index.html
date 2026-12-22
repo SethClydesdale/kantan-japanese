@@ -817,6 +817,7 @@
               <option value="preset-meaning">Meanings (Preset)</option>
               <option value="preset-reading">Readings (Preset)</option>
               <option value="preset-stroke">Stroke Order (Preset)</option>
+              <option value="preset-vocab">Vocab Practice (Preset)</option>
             </select>
           </label>
           <div class="settings-info">
@@ -2591,7 +2592,7 @@
               } catch(e) {}
             }
             var settingsStrKanji = Object.keys(settingsObjKanji).length > 0 ? ', ' + JSON.stringify(settingsObjKanji, null, 8).replace(/\n/g, '\n      ') : '',
-                kType = kMode.includes('meaning') ? "'meanings'" : (kMode.includes('reading') ? "'readings'" : "'stroke'");
+                kType = kMode.includes('vocab') ? "'vocab'" : kMode.includes('meaning') ? "'meanings'" : (kMode.includes('reading') ? "'readings'" : "'stroke'");
             
             quizletStr = 'Kantan.kanjiQuizlet(\n        ' + arrayStrKanji + ', ' + kType + settingsStrKanji + '\n      )';
             
@@ -2599,7 +2600,11 @@
             quizletStr = JSON.stringify(quizletData, null, 8).replace(/\n/g, '\n      ');
           }
 
-          if (kMode.includes('meaning')) {
+          if (kMode.includes('vocab')) {
+            metaDesc = desc || "Drag the English expression to the Japanese expression that has the same meaning.";
+            infoDesc = desc ? "'" + desc.replace(/'/g, "\\'") + "'" : "[Kantan.lang.vocab_multi, Kantan.lang.vocab_fill, Kantan.lang.std_drag, Kantan.lang.vocab_writing]";
+            generateQuizOpts = `      format : 'vocab',\n      type : ['multi', 'vocab_fill', 'drag', 'writing'],\n      info : ${infoDesc},\n      \n      quizlet : ${quizletStr}`;
+          } else if (kMode.includes('meaning')) {
             metaDesc = desc || "Match each kanji with their meanings.";
             infoDesc = desc ? "'" + desc.replace(/'/g, "\\'") + "'" : "[Kantan.lang.kanji_meanings_multi, Kantan.lang.kanji_meanings_drag]";
             generateQuizOpts = `      format : 'kanji',\n      type : ['multi', 'drag'],\n      info : ${infoDesc},\n      \n      meanings : true,\n      quizlet : ${quizletStr}`;
@@ -2887,7 +2892,7 @@
                   // always open bundled exercises in a consistent editor mode
                   el.pgType.value = 'written';
 
-                } else if (loadedData.format === 'vocab') {
+                } else if (loadedData.format === 'vocab' && !(loadedData.quizlet && loadedData.quizlet.isKanjiPreset)) {
                   el.bundleCheckbox.checked = false;
                   el.pgType.value = 'vocab';
 
@@ -2918,13 +2923,13 @@
                   }
                   el.vocabMode.dispatchEvent(new Event('change'));
 
-                } else if (loadedData.format === 'kanji' || loadedData.format === 'stroke') {
+                } else if (loadedData.format === 'kanji' || loadedData.format === 'stroke' || (loadedData.format === 'vocab' && loadedData.quizlet && loadedData.quizlet.isKanjiPreset)) {
                   el.bundleCheckbox.checked = false;
                   el.pgType.value = 'kanji';
 
                   var isStroke = loadedData.format === 'stroke',
                       isMeaning = loadedData.meanings,
-                      modeSuffix = isStroke ? 'stroke' : (isMeaning ? 'meaning' : 'reading');
+                      modeSuffix = isStroke ? 'stroke' : (dummyWindow._kanjiPresetType === 'vocab' ? 'vocab' : (isMeaning ? 'meaning' : 'reading'));
 
                   if (loadedData.quizlet && loadedData.quizlet.isKanjiPreset) {
                     var arrKanji = dummyWindow._kanjiPresetArr || [],
@@ -3199,6 +3204,10 @@
           case 'kanji_stroke_preset':
             el.pgType.value = 'kanji';
             el.kanjiMode.value = 'preset-stroke';
+            break;
+          case 'kanji_vocab_preset':
+            el.pgType.value = 'kanji';
+            el.kanjiMode.value = 'preset-vocab';
             break;
 
           case 'multi':

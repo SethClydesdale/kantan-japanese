@@ -1,5 +1,5 @@
 // # MODIFICATIONS FOR ALL PAGES #
-// For scripts that can execture before the DOM is completely ready
+// For scripts that can execute before the DOM is completely ready
 (function (window, document) {
   'use strict';
   

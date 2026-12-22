@@ -2,6 +2,7 @@
   SNYTAX
   '>TITLE' - Creates a collapsable section; TITLE = name of the section
   '#TITLE' - Creates a small heading to separate content within a section; TITLE = title text for the header
+  '#TITLE|HASH' - Creates a small heading to separate content but also provides a link back to the lessons index using a header/section ID
   'URL|NAME' - Creates a link; URL = lesson path or link; NAME = text for the link
 */
 window.KantanExercises = [
@@ -81,21 +82,20 @@ window.KantanExercises = [
   'lesson-0/kanji-vocab-2|Kanji Vocab Practice: 六, 七, 八, 九, 十',
   'lesson-0/kanji-vocab-3|Kanji Vocab Practice: 百, 千, 万, 円, 時',
   
-  '>References',
+  '>Additional Resources',
+  '#References|references',
   'references/tango-dic|Vocabulary Dictionary',
   'references/kanji-dic|Kanji Dictionary',
   'references/bunpo-dic|Grammar Dictionary',
   'references/number-chart|Number Chart',
   'references/conjugation-chart|Conjugation Chart',
-
-  '>Tools',
+  '#Tools|tools',
   'tools/custom-vocab|Custom Vocabulary Quiz',
   'tools/custom-spelling|Custom Spelling Quiz',
   'tools/custom-quiz|Custom Multiple Choice Quiz',
   'tools/custom-written-quiz|Custom Written Quiz',
   'tools/exercise-editor|Exercise Editor',
   'tools/article-editor|Article Editor',
-
-  '>Games',
+  '#Games|games',
   'games/typing-with-mishy|Typing with Mishy'
 ];

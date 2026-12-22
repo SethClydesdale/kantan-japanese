@@ -187,7 +187,7 @@
   
   // # JUMP ARROWS #
   // Add arrows to each lesson title that will take the student back to the quick navigation
-  AddJumpArrowsTo('.lesson-title', 'quick-nav', KN_Lang == 'ja' ? 'クイックナビゲーションに戻る' : 'Jump to Quick Navigation');
+  AddJumpArrowsTo('.lesson-title:not([onclick])', 'quick-nav', KN_Lang == 'ja' ? 'クイックナビゲーションに戻る' : 'Jump to Quick Navigation');
   
   
   // # EXERCISE RESULTS #
