@@ -98,7 +98,7 @@ code, input[type="text"], input[type="number"], textarea, select, .table td, .qu
   border-color:#3A3A3A;
 }
 
-.fill-quiz .writing-zone-input, .vocab-key, .vocab-key > *:last-child, .vocab-key > *:first-child, .vocab-key:before, .symbol, .ul-problem-color, .content-block, .quiz-answer-zone:empty, .quiz-item, #answer-list-box, .lightbox, .kanji-item {
+.fill-quiz .writing-zone-input, .vocab-key, .vocab-key > *:last-child, .vocab-key > *:first-child, .vocab-key:before, .symbol, .ul-problem-color, .content-block, .quiz-answer-zone:empty, .quiz-item, #answer-list-box, .lightbox, .img-box, .kanji-item {
   border-color:#444;
 }
 

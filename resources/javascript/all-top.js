@@ -71,6 +71,11 @@
       // [NOT USED CURRENTLY; GSR remnant] edition: [OPTIONAL] restricts the announcement to a specific edition, possible values are: 3rd || 2nd, announcements are global by default
       msg : [
         {
+          date : 'Dec 23, 2026',
+          content : 'We hope you\'ve been enjoying Kantan Japanese so far! To mark the end of the year, we published our last <a href="https://ko-fi.com/Post/Kantan-Japanese-Progress-Update-7-A2E12CY4P0" target="_blank">progress update</a> for 2026! We hope you have a Merry Christmas and Happy New Year, and we look forward to seeing you again next year! Happy studying!!'
+        },
+        
+        {
           date : 'Nov 18, 2026',
           content : 'Welcome to Kantan Japanese! The website is <a href="https://ko-fi.com/post/Kantan-Japanese-is-Now-Available-O2I52AX2TN" target="_blank">currently under development</a>, but we still hope that you find what\'s available useful to your Japanese studies! If you have any questions about your studies or our website, feel free to reach out to us on <a href="https://www.reddit.com/r/KantanJapanese/" target="_blank">reddit</a>!'
         },

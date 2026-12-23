@@ -99,6 +99,7 @@ header::selection,
 .lesson-section-title::selection,
 .sub-lesson-title::selection, .sub-lesson-title *::selection,
 #quiz-progress-text::selection,
+.quick-jisho-header::selection, .quick-jisho-header *::selection,
 .content-title::selection, .content-title *::selection {
   color:#FFF;
   background-color:#A7F;
@@ -6249,6 +6250,18 @@ input:checked + .kantan_pseudo_checkbox:hover {
   width:30px;
 }
 
+.sponsor-title:after {
+  font-size:14px;
+  color:#FFF;
+  background:#090;
+  border:2px solid #080;
+  border-radius:6px;
+  display:inline-block;
+  padding:2px 4px;
+  margin-left:5px;
+  vertical-align:top;
+}
+
 .sponsor-title.diamond {
   color:#69F;
   border-color:#69F;
@@ -6256,6 +6269,10 @@ input:checked + .kantan_pseudo_checkbox:hover {
 
 .sponsor-title.diamond:before {
   content:"\f219";
+}
+
+.sponsor-title.diamond:after {
+  content:"Notable one-time sponsors";
 }
 
 .sponsor-title.gold {
@@ -6267,6 +6284,10 @@ input:checked + .kantan_pseudo_checkbox:hover {
   content:"\f005";
 }
 
+.sponsor-title.gold:after {
+  content:"$50/month";
+}
+
 .sponsor-title.silver {
   color:#999;
   border-color:#999;
@@ -6276,6 +6297,10 @@ input:checked + .kantan_pseudo_checkbox:hover {
   content:"\f0a3";
 }
 
+.sponsor-title.silver:after {
+  content:"$25/month";
+}
+
 .sponsor-title.bronze {
   color:#C63;
   border-color:#C63;
@@ -6283,6 +6308,23 @@ input:checked + .kantan_pseudo_checkbox:hover {
 
 .sponsor-title.bronze:before {
   content:"\f0f3";
+}
+
+.sponsor-title.bronze:after {
+  content:"$10/month";
+}
+
+.sponsor-title.supporter {
+  color:#3AA;
+  border-color:#3AA;
+}
+
+.sponsor-title.supporter:before {
+  content:"\f1cd";
+}
+
+.sponsor-title.supporter:after {
+  content:"$5/month";
 }
 
 /* kana chart */
@@ -6434,7 +6476,7 @@ input:checked + .kantan_pseudo_checkbox:hover {
   width:auto;
 }
 
-.lightbox {
+.lightbox, .img-box {
   width:100%;
   max-width:600px;
   border:2px solid #CCC;
@@ -6443,6 +6485,7 @@ input:checked + .kantan_pseudo_checkbox:hover {
   outline:none;
   cursor:zoom-in;
 }
+.img-box { cursor:default; }
 
 .lightbox:hover, .lightbox:focus {
   border-color:#39C;

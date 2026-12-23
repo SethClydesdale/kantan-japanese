@@ -21,7 +21,7 @@
   },
 */
 Kantan.sponsors = [
-  // Diamond Sponsors
+  // Diamond Sponsors (Notable one-time sponsors)
   {
     name : 'themach00',
     avatar : 'michael-m.webp',
@@ -29,6 +29,33 @@ Kantan.sponsors = [
     note : 'For his very generous one-time donation that helped kickstart this project.',
     tier : 'diamond'
   },
+  
+  
+  // Gold Sponsors ($50 a month)
+  // none
+  
+  // Silver Sponsors ($25 a month)
+  // none
+  
+  // Bronze Sponsors ($10 a month)
+  // none
+  
+  
+  // Supporters ($5 a month)
+  {
+    name : 'BlueWeabo',
+    avatar : 'blueweabo.webp',
+    github : 'BlueWeabo',
+    tier : 'supporter'
+  },
+  
+  {
+    name : 'Morgan',
+    avatar : 'anon7.webp',
+    kofi : '6d7bdf09-7378-4c42-863a-6b40f012c16e',
+    tier : 'supporter'
+  },
+  
   
   // Individual & Past Sponsors (more recent first)
   {
@@ -156,12 +183,6 @@ Kantan.sponsors = [
     avatar : 'anon1.webp',
     kofi : '97f55644-ed63-4888-802d-b2ec98ddeb4a'
   },
-  
-  {
-    name : 'BlueWeabo',
-    avatar : 'blueweabo.webp',
-    github : 'BlueWeabo'
-  },
 
   {
     name : 'gamma.wav',
@@ -242,12 +263,6 @@ Kantan.sponsors = [
   },
 
   {
-    name : 'Morgan',
-    avatar : 'anon7.webp',
-    kofi : '6d7bdf09-7378-4c42-863a-6b40f012c16e'
-  },
-
-  {
     name : 'Sniperly',
     avatar : 'anon2.webp',
     kofi : 'b5c8098d-9efe-4a86-b9b1-0081b1f73529'
@@ -303,6 +318,7 @@ Kantan.sponsors = [
       gold = document.getElementById('gold-sponsors'),
       silver = document.getElementById('silver-sponsors'),
       bronze = document.getElementById('bronze-sponsors'),
+      support = document.getElementById('supporters'),
       standard = document.getElementById('standard-sponsors');
   
   if (diamond && gold && silver && bronze && standard) {
@@ -313,6 +329,7 @@ Kantan.sponsors = [
           gold : '',
           silver : '',
           bronze : '',
+          supporter : '',
           std : ''
         },
         lin, avatar;
@@ -345,6 +362,7 @@ Kantan.sponsors = [
     gold.innerHTML = str.gold ? str.gold : '<p>No Gold Sponsors, yet!</p><br>';
     silver.innerHTML = str.silver ? str.silver : '<p>No Silver Sponsors, yet!</p><br>';
     bronze.innerHTML = str.bronze ? str.bronze : '<p>No Bronze Sponsors, yet!</p><br>';
+    support.innerHTML = str.supporter ? str.supporter : '<p>No Supporters, yet!</p><br>';
     standard.innerHTML = str.std ? str.std : '<p>No Sponsors, yet!</p><br>';
   }
 }());

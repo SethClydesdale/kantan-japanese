@@ -38,7 +38,7 @@
         <div id="quiz-result"></div>
         <div id="article-info" class="panel">
           <div id="author-list">Seth</div>
-          <div id="publish-date">12/20/2026<span id="revision-date">12/22/2026</span></div>
+          <div id="publish-date">12/20/2026<span id="revision-date">12/23/2026</span></div>
         </div>
         <div id="article-content">
           <p>In this section we will learn about Kanji. Kanji is an intergral part of the Japanese language and learning it will help immensely with reading. It can seem like a difficult aspect of the language at first, but I assure you that it is well worth the trouble to learn!</p>
@@ -86,7 +86,7 @@
           </div>
 
           <p>I would bet you didn't fully understand the first sentence (...if you did though, <ruby>よくできました！<rt><ruby>yoku dekimashita!<rt>well done!</rt></ruby></rt></ruby>), but reading the second sentence with the annotated Kanji gives you a rough idea of what it means. And that almost instant understanding just by glancing at the Kanji is what learning Kanji can grant you.</p>
-          <p>Just by looking at <ruby>私<rt>わたし</rt></ruby> (I) we know that the sentence is about oneself, <ruby>猫<rt>ねこ</rt></ruby> (cat) tells us one is talking about a cat, and then <ruby>大<rt>だい</rt></ruby> (big) and <ruby>好<rt>す</rt></ruby>き (like) conveys a large degree of liking, that is, "love." So going by this information, we can guess that the meaning of the sentence is that <span class="ul-color">somebody loves cats</span>. Who? Well, the author of that sentence (most likely Kan-tan)!</p>
+          <p>Just by looking at <ruby>私<rt>わたし</rt></ruby> (I) we know that the sentence is about oneself, <ruby>猫<rt>ねこ</rt></ruby> (cat) tells us one is talking about a cat, and then <ruby>大<rt>だい</rt></ruby> (big) and <ruby>好<rt>す</rt></ruby>き (like) conveys a large degree of liking, that is, "love." So going by this information, we can guess that the meaning of the sentence is that <span class="ul-color">somebody loves cats</span>. Who? Well, <span class="ruby-always-visible"><ruby>the author<rt>Kan-tan</rt></ruby></span> of that sentence!</p>
 
           <p>I hope this demonstration helped convince you just a little of the importance of Kanji and why it's worth learning. There's many other reasons too, such as making it easier to read as you can easily differeniate words/verbs/etc. from particles, it helps you save space and convey more information when writing, and more. I know that learning upwards of 2,000 Kanji can seem a little daunting, like climbing <ruby>富士山<rt><ruby>ふじさん<rt>Mt. Fuji</rt></ruby></rt></ruby>, but if you pace yourself and take your time, you'll be at the top before you know it!</p>
 
@@ -222,7 +222,7 @@
 
           <div class="center"><img class="lightbox" src="../../../resources/images/stroke-order/img/0004.webp"></div>
 
-          <div id="stroke-order-demo" class="center"><img class="lightbox" src="../../../resources/images/stroke-order/svg/0004.svg" style="max-width:200px;"></div>
+          <div id="stroke-order-demo" class="center"><img class="img-box" src="../../../resources/images/stroke-order/svg/0004.svg" style="max-width:200px;"></div>
 
           <p>Can you write Kanji without following the stroke order? Sure, but learning and following the stroke order can help make your writing much more consistent and faster as it becomes ingrained in your muscle memory. This is why you'll often be handed drill sheets in class where you have to write the same Kanji numerous times, as it is an effective method of both memorizing the stroke order <em>and</em> Kanji. We also have digital versions of sheets like this that can be used on any of our <a href="../../lesson-0/kanji-3/"><b>Kanji Stroke Order exercises</b></a> by clicking "Change Exercise Type" at the bottom of the page and choosing "Extended Drawing Practice."</p>
 
@@ -286,11 +286,11 @@
     <script>
       Kantan.initPage();
 
-      // replays the stroke order animation for 四 every 7 seconds
+      // replays the stroke order animation for 四 every 8 seconds
       setInterval(function() {
-        var order = document.getElementById('stroke-order-demo');
-        order.innerHTML = order.innerHTML;
-      }, 7000);
+        var order = document.querySelector('#stroke-order-demo img');
+        order.src = order.src;
+      }, 8000);
     </script>
   </body>
 </html>
