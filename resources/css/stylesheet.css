@@ -6484,6 +6484,7 @@ input:checked + .kantan_pseudo_checkbox:hover {
   margin:5px;
   outline:none;
   cursor:zoom-in;
+  box-sizing:border-box;
 }
 .img-box { cursor:default; }
 

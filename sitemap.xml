@@ -2,14 +2,21 @@
 
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kantanjapanese.org/</loc></url>
+  <url><loc>https://kantanjapanese.org/lessons/</loc></url>
+  <url><loc>https://kantanjapanese.org/reviews/</loc></url>
+  <url><loc>https://kantanjapanese.org/learning-resources/</loc></url>
   <url><loc>https://kantanjapanese.org/download/</loc></url>
-  <url><loc>https://kantanjapanese.org/privacy/</loc></url>
-  <url><loc>https://kantanjapanese.org/report/</loc></url>
+  <url><loc>https://kantanjapanese.org/contribute/</loc></url>
+  <url><loc>https://kantanjapanese.org/contribute/articles/</loc></url>
+  <url><loc>https://kantanjapanese.org/contribute/exercises/</loc></url>
+  <url><loc>https://kantanjapanese.org/contact/</loc></url>
+  <url><loc>https://kantanjapanese.org/about/</loc></url>
   <url><loc>https://kantanjapanese.org/donate/</loc></url>
   <url><loc>https://kantanjapanese.org/help/</loc></url>
-  <url><loc>https://kantanjapanese.org/help/dictionaries/</loc></url>
   <url><loc>https://kantanjapanese.org/help/writing/</loc></url>
   <url><loc>https://kantanjapanese.org/help/vocab-memorization/</loc></url>
+  <url><loc>https://kantanjapanese.org/help/dictionaries/</loc></url>
+  <url><loc>https://kantanjapanese.org/privacy/</loc></url>
 
   <!-- Lesson 0 -->
   <url><loc>https://kantanjapanese.org/lessons/lesson-0/article-1/</loc></url>
@@ -81,16 +88,21 @@
   <url><loc>https://kantanjapanese.org/lessons/lesson-0/kanji-vocab-2/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/lesson-0/kanji-vocab-3/</loc></url>
 
-  <!-- References and Tools -->
+  <!-- References -->
   <url><loc>https://kantanjapanese.org/lessons/references/tango-dic/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/references/kanji-dic/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/references/bunpo-dic/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/references/number-chart/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/references/conjugation-chart/</loc></url>
+
+  <!-- Tools -->
   <url><loc>https://kantanjapanese.org/lessons/tools/custom-vocab/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/tools/custom-spelling/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/tools/custom-quiz/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/tools/custom-written-quiz/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/tools/article-editor/</loc></url>
   <url><loc>https://kantanjapanese.org/lessons/tools/exercise-editor/</loc></url>
+
+  <!-- Games -->
+  <url><loc>https://kantanjapanese.org/lessons/games/typing-with-mishy/</loc></url>
 </urlset>

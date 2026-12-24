@@ -189,6 +189,18 @@
         height:100%;
       }
       
+      #vocab-preset-ui,
+      #kanji-preset-ui,
+      #preset-list,
+      #kanji-preset-list {
+        min-height:0;
+      }
+      
+      #preset-list,
+      #kanji-preset-list {
+        contain:paint;
+      }
+      
       #preset-search,
       #preset-settings,
       #kanji-preset-search,
@@ -616,6 +628,10 @@
         #preview {
           width:100%;
           min-height:600px;
+        }
+        
+        #preset-list, #kanji-preset-list {
+          max-height: 300px;
         }
       }
       
